@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FundMyDreams · Funding explorer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#183f35;font:16px/1.5 system-ui;background:linear-gradient(#dfeee4,#fcf8e9 73%) fixed;min-height:100svh}
+button,input,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{border:none;background:none;padding:9px 14px;font-weight:550;border-radius:28px;font-size:14px}
+button:hover,summary:hover{background:#e5efdf}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:24px 5%}
+#home{font:bold 23px Georgia;padding:0;letter-spacing:-1px}
+#home span{color:#bb662e;font-size:29px;vertical-align:middle}
+main{width:min(630px,92%);margin:clamp(35px,8vh,120px) auto;text-align:center;padding-bottom:100px}
+h1,h2{font:normal clamp(40px,6vw,72px)/1 Georgia;letter-spacing:-.055em;margin:0 auto 20px}
+i{color:#397758}
+h2{font-size:clamp(35px,5vw,54px)}
+p{color:#466157;margin:12px auto 26px}
+.card{background:#fffef9fa;border:1px solid white;padding:22px;border-radius:25px;box-shadow:0 12px 35px #29482b15,0 1px 5px #35443318;text-align:left;margin:16px auto}
+textarea{width:100%;border:none;background:transparent;resize:vertical;font-size:18px;min-height:82px;padding:4px}
+.cta{background:#194e3f;color:white;padding:13px 22px;box-shadow:0 3px #10382f}
+.cta:hover{background:#2b6653}
+small{font-size:13px;color:#51665a}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.chips button,select,.file{border:1px solid #becfbe;background:#fffdf4cb;padding:8px 13px;border-radius:22px;font:14px system-ui;color:inherit;cursor:pointer}
+.chips button:hover,.file:hover{background:white;border-color:#37624d}
+svg{position:fixed;bottom:0;left:0;width:100%;height:48vh;z-index:-1}
+summary{font-weight:600;padding:6px}
+details p{margin:12px 6px}
+strong{font:32px Georgia}
+label{display:block;margin-bottom:12px}
+select{max-width:100%}
+#profile{border:1px solid #d5ded4;border-radius:12px;padding:10px;font-size:16px}
+#goal{overflow-wrap:anywhere}
+@media(max-width:600px){header{padding:18px 4%}#home{font-size:19px}main{margin-top:5vh}h1{font-size:11vw}.card{padding:15px}.chips button{font-size:12px;padding:8px}svg{height:31vh}p{font-size:15px}.cta{padding:12px 16px}}
+</style>
+<svg viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<path id="tree" d="M0 0Q-16 -23 0 -99Q17 -22 0 0" fill="#356353"/>
+<g id="house"><path fill="#fff5ce" d="M0 0v-24h42V0"/><path fill="#ce7853" d="M-5 -24l10 -12h31l11 12"/><path fill="#476353" d="M17 0v-15h8V0M5 -10v-6h5v6"/></g>
+</defs>
+<circle cx="1195" cy="170" r="95" fill="#ffdb9c"/>
+<path fill="#c6d9c4" d="M0 75Q140 100 380 265L740 328 1010 236 1145 202 1280 126 1440 100V400H0"/>
+<path fill="#9bbba4" d="M0 182Q255 145 656 375Q980 198 1440 187V400H0"/>
+<use href="#tree" x="1259" y="262"/><use href="#house" x="1273" y="254"/><use href="#house" x="1306" y="261"/>
+<path fill="#759b77" d="M1440 203Q1050 289 690 400H1440"/>
+<use href="#tree" x="96" y="252"/><use href="#tree" x="121" y="268"/>
+<path fill="#507f66" d="M0 209Q210 276 810 400H0"/>
+<path fill="#305b50" d="M0 312Q282 328 440 400H0M1440 277Q1285 293 1020 400H1440"/>
+<path fill="#f3d9a2" d="M1072 400Q1340 311 1230 296Q1150 280 1287 254Q1178 280 1251 290Q1395 315 1154 400"/>
+<path stroke="#486c5c" stroke-width="3" fill="none" d="M176 63q12 -4 19 6q6 -13 19 -13M224 36q9 -3 15 5q5 -10 15 -10M232 91q8 -3 13 4q4 -9 13 -9"/>
+</svg>
+<header><button id="home"><span>✦</span> FundMyDreams</button><button id="demo">View demo ↗</button></header>
+<main tabindex="-1"></main>
+<script>
+const $=s=>document.querySelector(s), main=$('main')
+let dream='',bio='',kind=0
+const examples=['Study abroad','Attend a conference','Start a project']
+const prompts=['Study marine biology in Portugal for a semester','Present my research at a conference in Berlin','Start a community photography project']
+function show(html){
+ main.innerHTML=html
+ window.scrollTo(0,0)
+}
+function landing(){
+ show(`<h1>What if someone<br>paid for <i>your dreams?</i></h1>
+ <p>Discover grants, scholarships and fellowships<br>for the things you’ve always wanted to do.</p>
+ <form class="card"><textarea required maxlength="500" aria-label="Describe your dream" placeholder="I want to study marine biology in Portugal…"></textarea>
+ <div class="row"><small>✦ &nbsp; No signup needed</small><button class="cta">Find funding &nbsp; →</button></div></form>
+ <div class="chips">${examples.map(e=>'<button>'+e+'</button>').join('')}</div>
+ <small>Demo mode · Fictional awards · Everything stays in this tab</small>`)
+ const field=$('textarea')
+ field.value=dream
+ document.querySelectorAll('.chips button').forEach((b,i)=>b.onclick=()=>{field.value=prompts[i];field.focus()})
+ $('form').onsubmit=e=>{
+ e.preventDefault()
+ dream=field.value.trim()
+ if(!dream){field.value='';field.reportValidity();return}
+ kind=/conference|summit|symposium/i.test(dream)?1:/study|semester|university|abroad|school/i.test(dream)?0:2
+ profile()
+ }
+}
+function profile(){
+ show(`<h2>Tell us a little <i>about you.</i></h2>
+ <p id="goal"></p><form class="card">
+ <label>What fits your dream best?</label><select aria-label="Dream category">${examples.map(e=>'<option>'+e+'</option>').join('')}</select>
+ <label style="margin-top:22px" for="profile">Profile or résumé <small>· Optional</small></label>
+ <textarea id="profile" placeholder="Paste résumé text or your LinkedIn About section…"></textarea>
+ <input hidden type="file" accept=".txt"><button type="button" class="file">↑ Import .txt résumé</button>
+ <p><small>Use sample text only. The demo checks for study or research keywords locally. A LinkedIn link alone won’t import a profile.</small></p>
+ <div class="row"><button type="button" id="back">← Back</button><button class="cta">See matches →</button></div></form>`)
+ $('#goal').textContent=dream
+ $('select').selectedIndex=kind
+ $('select').onchange=e=>kind=e.target.selectedIndex
+ $('#profile').value=bio
+ $('.file').onclick=()=>$('input').click()
+ $('input').onchange=async e=>{
+ const f=e.target.files[0]
+ if(!f)return
+ if(!/\.txt$/i.test(f.name)||f.size>500000)return alert('Choose a .txt file under 500 KB.')
+ try{$('#profile').value=await f.text()}catch{alert('Paste the text instead.')}
+ }
+ $('#back').onclick=()=>{bio=$('#profile').value;landing()}
+ $('form').onsubmit=e=>{e.preventDefault();bio=$('#profile').value;results()}
+}
+function results(){
+ const [cost,name,amount,rule]=[['Tuition','Coastal Study Scholarship',3000,'Enrollment at a host university'],['Registration','Open Forum Fellowship',850,'An accepted conference presentation'],['Materials','Neighborhood Maker Grant',1500,'A local community partner']][kind]
+ const student=/\b(student|undergraduate|graduate student)\b/i.test(bio)
+ const research=/\bresearch(er)?\b/i.test(bio)
+ const extra=research?'Research':student?'Student':'Explorer'
+ const money=n=>'$'+n.toLocaleString('en-US')
+ function award(title,expense,n,date,requirement,note){
+ return `<details class="card"><summary>${title}<br><small>${expense} · up to ${money(n)} · Due ${date}, 2027</small></summary>
+ <p>Example requirement — ${requirement}. <b>Unverified.</b></p><p>${note}</p><small>Fictional example · No official application link</small></details>`
+ }
+ show(`<small>DEMO · FICTIONAL AWARDS AND DEADLINES</small><h2 style="margin-top:15px">Funding for <i>your dream</i></h2><p id="goal"></p>
+ <section class="card"><div class="row"><strong>${money(amount+600)}</strong><small>$0 awarded</small></div>
+ <p>Potential coverage in USD if both awards allow combining funds. Stacking rules unknown.</p>
+ ${cost} · ${money(amount)}<br>${kind===2?'Local transport':'Travel'} · $600
+ </section>
+ <small>Based on “${examples[kind]}” · Expand each award to check requirements</small>
+ ${award(name,cost,amount,'Mar 10',rule,'Matches the selected expense category. Confirm eligibility and stacking before budgeting.')}
+ ${award(extra+' Mobility Stipend',kind===2?'Local transport':'Travel',600,'Apr 8',research?'Active research appointment':student?'Current student status':'Proof of planned travel',(research||student?'Profile keyword detected — '+extra.toLowerCase()+'. This needs confirmation. ':'No profile evidence confirmed. ')+'Cannot combine with another transport award.')}
+ ${award('Wayfinder Travel Grant','Transport alternative',450,'May 1','A travel itinerary','Cannot combine with the mobility stipend. Excluded from the total.')}
+ <button id="edit">← Edit details</button><button class="cta" id="reset">New dream</button>`)
+ $('#goal').textContent=dream
+ $('#edit').onclick=profile
+ $('#reset').onclick=reset
+}
+function reset(){dream=bio='';landing()}
+$('#home').onclick=reset
+$('#demo').onclick=()=>{dream=prompts[0];bio='Student';kind=0;results()}
+landing()
+</script></html>
