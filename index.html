@@ -38,6 +38,7 @@ section{padding:80px 20px;text-align:center;max-width:980px}.band{overflow:hidde
 .tools{margin-top:16px}
 .results .grid{grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
 @media(max-width:740px){.results .grid{display:block}#draft{margin:8px;border:1px solid #adc8bd}.results h1{font-size:32px}.tools,.tools .row{display:flex;justify-content:space-between}.option .row{flex-wrap:wrap}}
+#displayName{display:block;width:100%;margin:12px 0;padding:10px;border:1px solid #ddd;border-radius:12px;background:white}#upload strong{line-height:1.15}@media(max-width:500px){#upload .tag{display:none}#upload strong{font-size:14px}}
 </style>
 <div class=sky aria-hidden=true><svg viewBox="0 0 1100 760" preserveAspectRatio="none"><defs>
 <filter id="cloud"><feTurbulence baseFrequency=".014" numOctaves="5" seed="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="42"/><feGaussianBlur stdDeviation="3"/></filter>
@@ -76,18 +77,23 @@ show(`<div class=hero><div class=arc>${[36,42,51,61,51,42,36].map((w,i)=>tile(i,
 <h1>What if someone<br>paid for your dreams?</h1><p class=lead>Discover ideas that fit your background and see what could help pay for them.</p>
 <form class=pill><span class=in>in</span><input id=search placeholder="LinkedIn link or your name" aria-label="LinkedIn link or name" maxlength=500 value="${esc(input)}" required><button type=button class=soft id=clear aria-label=Clear hidden>×</button><button class=black id=go>Next <span class=chev>›</span></button></form>
 <div id=suggest aria-live=polite></div><div class="row or">or</div>
-<button class=pill id=upload onclick="$('#file').click()"><svg width=23 height=25 viewBox="0 0 24 24" fill=none stroke="#a43a20" stroke-width=1.5><path d="M5 13V4q0-2 2-2h6l6 6v5M13 2v6h6"/><text x=3 y=21 font-size=9 stroke-width=".5" fill="#a43a20">PDF</text></svg><strong>Upload your resume</strong><span class=tag>PDF / TXT</span><span class=soft style="margin-left:auto">Choose file <span class=chev>›</span></span></button>
-<div class=alt><button class=under onclick="manual()">Skip for now</button><button class=discover onclick="explore()"><span aria-hidden=true>✦</span> Find what fits me</button></div><div class=checks><span>100% free</span><span>No signup</span><span>Takes 2 min</span></div>
+<button class=pill id=upload onclick="$('#file').click()"><svg width=23 height=25 viewBox="0 0 24 24" fill=none stroke="#a43a20" stroke-width=1.5><path d="M5 13V4q0-2 2-2h6l6 6v5M13 2v6h6"/><text x=3 y=21 font-size=9 stroke-width=".5" fill="#a43a20">PDF</text></svg><strong>Résumé or LinkedIn PDF</strong><span class=tag>PDF / TXT</span><span class=soft style="margin-left:auto">Choose file <span class=chev>›</span></span></button>
+<div class=alt><button class=under onclick="profilePaste()">Paste LinkedIn text</button><button class=under onclick="manual()">Skip for now</button><button class=discover onclick="explore()"><span aria-hidden=true>✦</span> Find what fits me</button></div><div class=checks><span>100% free</span><span>No signup</span><span>Takes 2 min</span></div>
 <p><small>Program availability varies · <button class=under onclick="example(0)">Browse study abroad</button></small></p></div>${lower()}`)
 let f=$('#search'),s=$('#suggest'),clear=$('#clear')
 f.oninput=()=>{input=f.value;s.innerHTML='';clear.hidden=!input;$('#go').disabled=false;$('#go').innerHTML='Next ›';timers.forEach(clearTimeout);$('#upload').disabled=false}
 clear.hidden=!input;clear.onclick=()=>{f.value='';f.oninput();f.focus()}
 $('form').onsubmit=e=>{e.preventDefault();let v=f.value.trim();if(!v){f.value='';f.reportValidity();return}
-let link=/^(https?:\/\/)?([a-z]+\.)?linkedin\.com\/in\/[\w%-]+\/?([?#].*)?$/i.test(v)
-$('#go').textContent=link?'Starting…':'Finding…';$('#go').disabled=$('#upload').disabled=true;clear.hidden=true
-later(()=>{f.oninput();if(link){url=v;nameText=v.split(/\/in\//i)[1].split(/[?#/]/)[0].replace(/[-_]+/g,' ').replace(/\b\w/g,x=>x.toUpperCase());return dreamScreen()}
-if(/:\/\/|linkedin\.|www\./i.test(v))return failure('Check your LinkedIn link','Use a public profile link in the format linkedin.com/in/your-name.')
-nameText=v;url='';dreamScreen()},350)}
+const link=linkedProfile(v)
+if(link){url=link.url;nameText=link.name;dreamScreen();return}
+if(/:\/\/|linkedin\.|www\./i.test(v))return failure('Check your LinkedIn link','Use linkedin.com/in/your-name or paste your profile text.')
+nameText=v;url='';dreamScreen()}
+f.addEventListener('paste',e=>{
+ const text=e.clipboardData?.getData('text/plain')?.trim()
+ if(text&&(/\n/.test(text)||text.split(/\s+/).length>7)){
+ e.preventDefault();importText(text,'Pasted profile')
+ }
+})
 let up=$('#upload');up.ondragover=e=>{e.preventDefault();up.classList.add('drop')};up.ondragleave=()=>up.classList.remove('drop');up.ondrop=e=>{e.preventDefault();upload(e.dataTransfer.files[0])}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}));all('section').forEach(x=>{x.classList.add('fade');io.observe(x)})
 }
@@ -139,7 +145,7 @@ function manual(){dreamScreen()}
 
 function lower(){
 let band=categories.map((x,i)=>`<span class=row>${tile(i,34)}${x}</span>`).join('')
-let faq=[['Is the search free?','Yes. You can try the full demo without a card or account.'],['What happens to my LinkedIn link?','The demo reads your name from the link. Add your background manually or upload a PDF to personalize the results.'],['Can I search without LinkedIn?','Yes. Enter a name, describe your dream, or drop in a PDF or TXT resume.'],['Where does my resume go?','Text is extracted in this tab. The demo does not send your resume to a server.'],['What if my file is a scan?','Use a text-based PDF or paste your experience into the background field.'],['How do you choose matches?','Your background helps suggest ideas. Your chosen category filters the directory.'],['Are the awards open now?','Check each sponsor’s site for current dates and eligibility.'],['Can I combine awards?','Check the rules of each program.'],['Will anything be sent?','No. You can review, edit and copy each draft yourself.'],['Can I change my answers?','Use Edit details on the results screen to update your search.'],['Does this guarantee funding?','No. A match is a place to start. Only an award provider can confirm eligibility and funding.']]
+let faq=[['Is the search free?','Yes. You can try the full demo without a card or account.'],['What happens to my LinkedIn link?','A URL suggests a name only. We never fetch your profile. Add your background manually or upload a PDF to personalize the results.'],['Can I search without LinkedIn?','Yes. Enter a name, describe your dream, or drop in a PDF or TXT resume.'],['Where does my resume go?','Text is extracted in this tab. The demo does not send your resume to a server.'],['What if my file is a scan?','Use a text-based PDF or paste your experience into the background field.'],['How do you choose matches?','Your background helps suggest ideas. Your chosen category filters the directory.'],['Are the awards open now?','Check each sponsor’s site for current dates and eligibility.'],['Can I combine awards?','Check the rules of each program.'],['Will anything be sent?','No. You can review, edit and copy each draft yourself.'],['Can I change my answers?','Use Edit details on the results screen to update your search.'],['Does this guarantee funding?','No. A match is a place to start. Only an award provider can confirm eligibility and funding.']]
 return `<section><h2>One dream. More than one way to fund it.</h2><div class=three>${['7 areas of interest',programs.length+' programs','1 draft per pick'].map(x=>`<div class=center><h2>${x.split(' ')[0]}</h2>${x.slice(x.indexOf(' ')+1)}</div>`).join('')}</div><div class=band><div class=ticker><div>${band}</div><div aria-hidden=true>${band}</div></div></div></section>
 
 <section><h2>How FundMyDreams works</h2><div class=two>${[['Tell us your dream','I want to spend a semester in Portugal.','What do you need help paying for?'],['Choose your priorities','Mostly tuition and my flight.','Let’s look at scholarships and travel grants.'],['Review the shortlist','Can I use both?','Check the rules for combining awards before you budget.'],['Make the first move','What should I ask?','Here’s a draft you can edit and copy.']].map(([t,q,a],i)=>`<div class="box pad"><h3>${i+1}. ${t}</h3><div class="bubble me">${q}</div><div class=bubble>${a}</div></div>`).join('')}</div>${cta}</section>
@@ -152,25 +158,104 @@ function privacy(){pop('<h3>Privacy</h3><p>Your résumé stays in this tab. Save
 function example(i){clearPlan();goal=dreams[i];cat=categories[i];who=cost=input=url=bio=nameText=kind='';build()}
 function initials(){return esc((nameText||'My Dream').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase())}
 function ring(value,label=''){return `<div class=ring role=progressbar aria-label=Progress aria-valuenow="${value}"><svg viewBox="0 0 108 108" fill=none stroke-width=2.5><circle cx=54 cy=54 r=52 stroke="#0001"/><circle cx=54 cy=54 r=52 pathLength=100 stroke="#161616" stroke-linecap=round stroke-dasharray=100 stroke-dashoffset="${100-value}"/></svg><div class=avatar>${initials()}</div>${label?`<div class=timer>${label}</div>`:''}</div>`}
-function failure(t,s){show(`<div class=step style="padding-top:75px"><h2>${t}</h2><br>${ring(5,'Try another way')}<p>${s}</p><div class=box><button class=line onclick="$('#file').click()">Upload another resume ›</button><button class=line onclick="dreamScreen()">Enter your background manually ›</button></div><button class=back onclick="home()">Use a different link</button></div>`)}
+function failure(t,s){show(`<div class=step style="padding-top:75px"><h2>${t}</h2><br>${ring(5,'Try another way')}<p>${s}</p><div class=box><button class=line onclick="$('#file').click()">Upload another resume ›</button><button class=line onclick="profilePaste()">Paste your background ›</button></div><button class=back onclick="home()">Use a different link</button></div>`)}
 $('#file').onchange=e=>{let f=e.target.files[0];e.target.value='';upload(f)}
-async function upload(f){if(!f)return
-if(f.size>8000000||!/\.(pdf|txt)$/i.test(f.name))return failure('Check your file','Choose a PDF or TXT file up to 8 MB.')
-show(`<div class=step id=reading>${ring(25)}Reading your resume…</div>`);let view=$('#reading')
-try{let data=''
-if(/pdf$/i.test(f.name)){let lib=await import('./pdf.min.mjs');lib.GlobalWorkerOptions.workerSrc='./pdf.worker.min.mjs'
-let doc=await lib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise
-for(let i=1;i<=Math.min(doc.numPages,10);i++)data+=(await (await doc.getPage(i)).getTextContent()).items.map(x=>x.str).join(' ')+'\n'
-await doc.destroy()}else data=await f.text()
-if(!view.isConnected)return
-if(data.trim().length<5)throw Error()
-bio=data.trim().slice(0,25000);kind=f.name;nameText=url='';dreamScreen()
-}catch{if(view.isConnected)failure('We couldn’t read your resume','Try an unlocked PDF with selectable text, a TXT file or paste your background.')}}
+function linkedProfile(text){
+ try{
+ const u=new URL(/^https?:\/\//i.test(text)?text:'https://'+text)
+ if(!/^https?:$/.test(u.protocol)||!/^(?:[a-z]{2,3}\.)?linkedin\.com$/i.test(u.hostname)||u.username||u.password||u.port)return null
+ const slug=decodeURIComponent(u.pathname.match(/^\/in\/([^/]+)\/?$/i)?.[1]||'')
+ if(!/^[\p{L}\d._-]+$/u.test(slug))return null
+ return {url:'https://www.linkedin.com/in/'+encodeURIComponent(slug)+'/',name:slug.replace(/[-_][a-z0-9]*\d[a-z0-9]*$/i,'').replace(/[._-]+/g,' ').replace(/(^| )\p{L}/gu,x=>x.toUpperCase()).trim()}
+ }catch{return null}
+}
+function profileName(text){
+ const lines=text.split('\n').map(l=>l.trim()).filter(Boolean)
+ const valid=l=>/^[\p{L}][\p{L}'’.-]*(?: +[\p{L}][\p{L}'’.-]*){1,3}$/u.test(l)&&!/\b(?:resume|curriculum|vitae|contact|skills|summary|experience|professional|profile|linkedin|languages|certifications|education|engineer|manager|artist|designer|founder|student|university)\b/i.test(l)
+ return valid(lines[0]||'')?lines[0]:''
+}
+function importText(text,label){
+ const normalized=text.normalize('NFKC').replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000b-\u001f]/g,'').trim()
+ if(normalized.length<5)return failure('No readable text','Try a text-based PDF or paste your experience manually.')
+ bio=normalized.slice(0,25000)
+ kind=label+(normalized.length>25000?' · first 25,000 characters':'')
+ nameText=profileName(bio)||nameText
+ url='';input='';who='';dreamScreen()
+}
+function profilePaste(){
+ pop(`<h3>Import your LinkedIn profile</h3><p>Paste your headline, About or Experience, or choose your exported profile PDF. Everything is read in this tab.</p>
+ <textarea id=pasted rows=7 placeholder="Paste profile text here" aria-label="Profile text"></textarea><p id=pasteError role=alert></p>
+ <button class=action id=applyPaste>Use profile</button><button class=back onclick="$('#file').click()">Choose PDF or TXT</button>`)
+ $('#pasted').focus()
+ $('#applyPaste').onclick=()=>{
+ const v=$('#pasted').value.trim()
+ if(v.length<5||(!/\s/.test(v)&&/linkedin\./i.test(v))){$('#pasteError').textContent='Paste profile text here. A link alone can’t provide work history.';return}
+ importText(v,'LinkedIn text')
+ }
+}
+function localScript(src){
+ return new Promise((resolve,reject)=>{
+ const el=document.createElement('script')
+ el.src=src;el.onload=resolve;el.onerror=()=>reject(new Error('missingReader'));document.head.append(el)
+ })
+}
+async function pdfReader(){
+ if(location.protocol!=='file:'){
+ const lib=await import('./pdf.min.mjs')
+ lib.GlobalWorkerOptions.workerSrc='./pdf.worker.min.mjs'
+ return lib
+ }
+ if(!globalThis.pdfjsWorker)await localScript('./pdf.worker.local.js')
+ if(!globalThis.pdfjsLib)await localScript('./pdf.local.js')
+ if(!globalThis.pdfjsWorker||!globalThis.pdfjsLib)throw Error('missingReader')
+ return globalThis.pdfjsLib
+}
+function pageLines(items){
+ let output='',last
+ for(const item of items){
+ if(typeof item.str!=='string')continue
+ const y=item.transform?.[5]
+ if(last!=null&&y!=null&&Math.abs(last-y)>4&&!output.endsWith('\n'))output+='\n'
+ if(item.str&&output&&!/\s$/.test(output)&&!/^\s/.test(item.str))output+=' '
+ output+=item.str
+ if(item.hasEOL)output+='\n'
+ last=y
+ }
+ return output.trim()
+}
+async function upload(f){
+ if(!f)return
+ if(f.size>8000000||!/\.(pdf|txt)$/i.test(f.name))return failure('Check your file','Choose a PDF or TXT file up to 8 MB.')
+ show(`<div class=step id=reading>${ring(25)}<div id=readStatus>Reading your profile…</div><button class=back onclick="reset()">Cancel</button></div>`)
+ const view=$('#reading')
+ let task
+ try{
+ let data='',label=f.name
+ if(/\.pdf$/i.test(f.name)){
+ const lib=await pdfReader()
+ if(!view.isConnected)return
+ task=lib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false,useSystemFonts:true})
+ const doc=await task.promise
+ for(let i=1;i<=Math.min(doc.numPages,20);i++){
+ if(!view.isConnected)return
+ $('#readStatus').textContent='Reading page '+i+' of '+Math.min(doc.numPages,20)
+ const page=await doc.getPage(i)
+ data+=pageLines((await page.getTextContent()).items)+'\n'
+ page.cleanup()
+ }
+ if(doc.numPages>20)label+=' · first 20 pages'
+ }else data=await f.text()
+ if(view.isConnected)importText(data,label)
+ }catch(e){
+ if(view.isConnected)failure('Couldn’t read this file',e.name==='PasswordException'?'Choose an unlocked copy.':e.message==='missingReader'?'Extract the full ZIP and keep the PDF reader files next to index.html.':'Try a PDF with selectable text, a TXT file or paste your background.')
+ }finally{if(task)await task.destroy().catch(()=>{})}
+}
+
 const costs=['Tuition','Travel','Equipment','Living costs','Any'],roles=['Student','Researcher','Creator','Founder','Other']
 function questions(){
 if(!who)who=/\bstudent\b/i.test(bio)?'Student':/\bresearcher\b/i.test(bio)?'Researcher':/\bfounder\b/i.test(bio)?'Founder':/\b(creator|musician|filmmaker)\b/i.test(bio)?'Creator':''
 let lists=[categories,costs,roles],values=[cat,cost,who]
-show(`<div class=step>${ring(20)}<b class=wrap>${esc(nameText||kind||goal||'Your dream')}</b><div class=muted style="margin-top:5px"><i class=pulse></i>${url?'Name from link · Add background below':kind?'Resume text loaded':'Preparing your funding search'}</div><div class=left><h2>First, three quick questions</h2><p>They shape your search. Skip any you like.</p><div class=box>${lists.map((a,i)=>`<div class=part><b>${['What do you want to fund?','Which cost matters most?','Which describes you best?'][i]}</b><div class=chips>${a.map(x=>`<button class=chip aria-pressed="${values[i]===x}">${x}</button>`).join('')}</div></div>`).join('')}</div>
+show(`<div class=step>${ring(20)}<b class=wrap>${esc(nameText||kind||goal||'Your dream')}</b><div class=muted style="margin-top:5px"><i class=pulse></i>${url&&!bio?'Name from link · Add background below':kind?'Profile loaded':'Preparing your funding search'}</div><div class=left><h2>First, three quick questions</h2><p>They shape your search. Skip any you like.</p><div class=box>${lists.map((a,i)=>`<div class=part><b>${['What do you want to fund?','Which cost matters most?','Which describes you best?'][i]}</b><div class=chips>${a.map(x=>`<button class=chip aria-pressed="${values[i]===x}">${x}</button>`).join('')}</div></div>`).join('')}</div>
 <button class=action id=next>Next</button><details style="margin-top:20px" ${url?'open':''}><summary>${url?'LinkedIn import unavailable · Add your details':'Edit dream, name or background'}</summary><input id=plan maxlength=500 placeholder="What are you planning?" value="${esc(goal)}"><input id=nm maxlength=100 placeholder="Name" value="${esc(nameText)}"><textarea id=about placeholder="Paste your resume or LinkedIn About section">${esc(bio)}</textarea></details></div><button class=back onclick="fromIdeas?explore(true):dreamScreen()">← Back</button></div>`)
 all('.chips').forEach((group,i)=>group.onclick=e=>{let b=e.target;if(b.tagName!=='BUTTON')return;values[i]=values[i]===b.textContent?'':b.textContent;[...group.children].forEach(x=>x.setAttribute('aria-pressed',x.textContent===values[i]));$('.ring circle+circle').style.strokeDashoffset=80-values.filter(Boolean).length*12})
 $('#next').onclick=()=>{[cat,cost,who]=values;goal=$('#plan').value.trim();nameText=$('#nm').value.trim();bio=$('#about').value.trim();if(!cat)cat=categories[detect(goal+' '+bio)]||({Founder:'Startups',Researcher:'Research',Creator:'Art & film',Student:'Study abroad'}[who]||'Community');progress()}}
@@ -257,18 +342,19 @@ function rankIdeas(text){
 function dreamScreen(){
  fromIdeas=false
  show(`<div class=step>${ring(15)}<div class=left><h2 class=wrap>What would you love to do${nameText?', '+esc(nameText.split(' ')[0]):''}?</h2>
- <p>${url?'We used the name in your URL. Paste your LinkedIn About section below for suggestions.':bio?'Suggestions use keywords in your background.':'Start with a dream or try one of these ideas.'}</p>
+ <p>${url?'Name estimated from your link. Add your About or Experience below for personalized ideas.':bio?esc(kind||'Profile')+' · Suggestions use your background.':'Start with a dream or try one of these ideas.'}</p>
  <form><label for=goal class=idea-label>I want to…</label><textarea id=goal maxlength=500 required placeholder="Spend a semester studying marine life in Portugal">${esc(goal)}</textarea>
  <button class=action>Find my funding ›</button></form>
- <details ${url?'open':''}><summary>Personalize with your experience</summary><textarea id=experience aria-label="Experience" maxlength=25000 placeholder="I produce music and organize community events…">${esc(bio)}</textarea></details>
+ <details ${url?'open':''}><summary>${bio?'Review profile':'Personalize with your experience'}</summary><input id=displayName aria-label="Name" placeholder="Your name" value="${esc(nameText)}" maxlength=100><button class=under onclick="$('#file').click()">Import LinkedIn PDF or résumé</button><textarea id=experience aria-label="Experience" maxlength=25000 placeholder="I produce music and organize community events…">${esc(bio)}</textarea></details>
  <div id=recs class=idea-list></div><button class="back discover" onclick="explore()">✦ Find what fits me</button></div><button class=back onclick="reset()">← Start over</button></div>`)
  function suggest(){
  const seen=new Set()
  $('#recs').innerHTML='<div class=box>'+rankIdeas(bio).filter(({i})=>{let area=ideas[i][0];if(seen.has(area))return false;seen.add(area);return true}).slice(0,3).map(({i,hits})=>`<button class=line data-idea="${i}">${tile(ideas[i][0],32)}<span><b>${ideas[i][2]}</b><small>${hits.length?'Based on “'+esc(hits[0])+'”':ideas[i][3]}</small></span>›</button>`).join('')+'</div>'
  }
  suggest()
- $('#experience').oninput=e=>{bio=e.target.value;suggest()}
- $('#recs').onclick=e=>{let b=e.target.closest('button');if(b){$('#goal').value=ideas[+b.dataset.idea][2];$('#goal').focus()}}
+ $('#displayName').oninput=e=>{nameText=e.target.value.trim();$('.left h2').textContent='What would you love to do'+(nameText?', '+nameText.split(' ')[0]:'')+'?'}
+ $('#experience').oninput=e=>{bio=e.target.value;who='';suggest()}
+ $('#recs').onclick=e=>{let b=e.target.closest('button');if(b){goal=$('#goal').value=ideas[+b.dataset.idea][2];$('#goal').focus()}}
  $('#goal').oninput=e=>goal=e.target.value
  $('form').onsubmit=e=>{
  e.preventDefault();goal=$('#goal').value.trim().replace(/^i want to\s+/i,'')
