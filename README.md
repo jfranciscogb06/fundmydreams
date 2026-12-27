@@ -1,11 +1,17 @@
-# FundMyDreams
-Open index.html directly. No build, storage or network calls. Three fictional scenarios illustrate the UI. Profile keyword detection only changes the stipend example.
+# Remote jobs layout study
+Download this branch and open index.html in Chrome. The original funding prototype remains on main. The design study requests Geist and Libertinus Serif from Google Fonts, with local fallbacks. Use fictional inputs only.
 
-## Proposed live API (not implemented)
-POST /v1/matches accepts goal {description, category, destination, dates, currency, expenses[{category,requestedMinor}]}, facts[{key,value,origin,confirmed}], and existingAwards[]. Extract facts locally from pasted text or résumé, request confirmation, discard raw text. Only use LinkedIn through explicit consent and approved API scopes. Never fetch a submitted URL. Keep anonymous sessions ephemeral and omit request bodies from logs.
+## Public page map
+Reference https://backdoorai.app/remote-jobs
 
-Version opportunities by sponsor and cycle. Require official URL, source excerpt per rule, reviewer, checkedAt, expiresAt, deadline with timezone, currency, total cap, eligible expense caps, exclusions and combination policy. Quarantine changed or ambiguous records for review. Suppress stale, expired or unsourced awards.
+| Public surface | Prototype |
+|---|---|
+| Floating artwork, rating, headline, profile field, PDF, chat and benefits | CSS sky and icon tiles, study notice, input, local file picker, sample shortcut |
+| Employer strip, email exchange, outcome stats and logo wall | Fictional teams, switcher and demo counts |
+| Application pain point and three alternatives | Comparison switcher and cards |
+| Four-step product tour and writing samples | Steps and draft toggle |
+| Testimonials | Fictional reply grid |
+| Thirteen FAQs | Native disclosures |
+| Repeated onboarding, AI prompt and six footer groups | Second form, prompt and local links |
 
-Return {asOf, matches[], questions[], scenarios[], awardedMinor}. Each match includes source metadata, deadline, rule evaluations with fact references and evidence, missing facts, conflicts and expense allocations. AI can rank by relevance but cannot certify eligibility. Evaluate each requirement as supported, contradicted or unknown. Exclude contradictions, ask the most consequential missing question first, and keep unknowns conditional. Return an empty list when nothing is supported.
-
-Allocate integer minor units within requested costs and award caps, deduplicating awards across expenses. Keep incompatible and unknown combinations in separate scenarios. Never sum scenarios or currencies. Count only documented awards toward awardedMinor. Test closed cycles, incomplete profiles, overlapping expenses, and mutually exclusive stipends before enabling live results.
+The public text and section order were readable. Browser policy prevented rendered inspection. Dimensions, motion, responsive states and post-submit screens are inferred. No third-party branding, real testimonials, tracking, live lookup, résumé processing, email or backend integration. The forms simply select one of three fixture records. Node checks exercised handlers with a mock DOM. Browser rendering and visual parity remain unverified.
