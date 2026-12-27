@@ -1,5 +1,7 @@
 # FundMyDreams
-Open index.html directly. No build, storage or network calls. Three fictional scenarios illustrate the UI. Profile keyword detection only changes the stipend example.
+Run `python3 -m http.server 8000` from the repository root and open http://localhost:8000. No build is required. Serve over HTTP so the bundled PDF.js modules can load. Google Fonts supplies the typefaces.
+
+The animated demo includes profile or goal entry, local PDF and TXT parsing, three preference questions, a sample shortlist and editable email drafts. Awards and deadlines are fictional. LinkedIn links provide only a name. There is no live profile lookup, funding API or email delivery. PDF.js files are distributed under the license in `LICENSE.pdfjs`.
 
 ## Proposed live API (not implemented)
 POST /v1/matches accepts goal {description, category, destination, dates, currency, expenses[{category,requestedMinor}]}, facts[{key,value,origin,confirmed}], and existingAwards[]. Extract facts locally from pasted text or résumé, request confirmation, discard raw text. Only use LinkedIn through explicit consent and approved API scopes. Never fetch a submitted URL. Keep anonymous sessions ephemeral and omit request bodies from logs.
