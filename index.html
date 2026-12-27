@@ -26,6 +26,18 @@ section{padding:80px 20px;text-align:center;max-width:980px}.band{overflow:hidde
 .idea-label{color:#346351;font-weight:600}
 @media(max-width:740px){.journey{opacity:.42}.alt{gap:8px 12px}}
 .plan,.results>details{margin:14px 0}.expenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:12px}.expenses input,#reminder input{display:block;width:100%;margin:5px 0;border:1px solid #ddd;border-radius:12px;background:white;padding:10px}.expenses label{font-weight:500}.plan .bar{flex-wrap:wrap;gap:8px;padding:10px 0}.plan #balance{font-size:17px;margin-top:18px;color:#245942}.results a{color:#245942}#experience{min-height:110px}.results summary{font-weight:500}#goal{margin:10px 0}#recs button{display:flex;align-items:center;text-align:left;width:100%;gap:12px}#recs button span:nth-child(2){flex:1}
+#draft .mail{display:block;white-space:pre-wrap;resize:none;overflow:hidden;border:0;padding:2px;margin:0;font:15px/1.6 Geist,Arial,sans-serif}
+#draft input{font-size:15px;font-weight:600}
+#draft textarea:focus,#draft input:focus{outline:2px solid #88b8aa;outline-offset:4px}
+#draft [aria-pressed=true]{color:#111;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+#draft .slim{display:flex;justify-content:flex-start;gap:22px}
+#matches .option.selected{background:#f1f7f3;box-shadow:inset 3px 0 #51836b}
+.claim[aria-pressed=true]{background:#1b4639;color:white}
+.programTitle{text-align:left}
+.tools,.heading,#dates .bar{flex-wrap:wrap;gap:12px}
+.tools{margin-top:16px}
+.results .grid{grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
+@media(max-width:740px){.results .grid{display:block}#draft{margin:8px;border:1px solid #adc8bd}.results h1{font-size:32px}.tools,.tools .row{display:flex;justify-content:space-between}.option .row{flex-wrap:wrap}}
 </style>
 <div class=sky aria-hidden=true><svg viewBox="0 0 1100 760" preserveAspectRatio="none"><defs>
 <filter id="cloud"><feTurbulence baseFrequency=".014" numOctaves="5" seed="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="42"/><feGaussianBlur stdDeviation="3"/></filter>
@@ -60,13 +72,13 @@ function topForm(){scrollTo({top:0,behavior:'smooth'});$('#search').focus({preve
 function home(){
  clearPlan();fromIdeas=false;interestsPicked=[];goal=cat=who=bio=kind=url=nameText=cost=''
 show(`<div class=hero><div class=arc>${[36,42,51,61,51,42,36].map((w,i)=>tile(i,w,`--r:${(i-3)*6}deg;--y:${[37,19,6,0,2,12,32][i]}px;--delay:-${i*.43}s`)).join('')}</div>
-<div class=seal>${wreath}<div><span>★★★★★</span><br>Free funding search</div>${wreath}</div>
+<div class=seal>${wreath}<div><span>✦</span><br>Free funding search</div>${wreath}</div>
 <h1>What if someone<br>paid for your dreams?</h1><p class=lead>Discover ideas that fit your background and see what could help pay for them.</p>
 <form class=pill><span class=in>in</span><input id=search placeholder="LinkedIn link or your name" aria-label="LinkedIn link or name" maxlength=500 value="${esc(input)}" required><button type=button class=soft id=clear aria-label=Clear hidden>×</button><button class=black id=go>Next <span class=chev>›</span></button></form>
 <div id=suggest aria-live=polite></div><div class="row or">or</div>
 <button class=pill id=upload onclick="$('#file').click()"><svg width=23 height=25 viewBox="0 0 24 24" fill=none stroke="#a43a20" stroke-width=1.5><path d="M5 13V4q0-2 2-2h6l6 6v5M13 2v6h6"/><text x=3 y=21 font-size=9 stroke-width=".5" fill="#a43a20">PDF</text></svg><strong>Upload your resume</strong><span class=tag>PDF / TXT</span><span class=soft style="margin-left:auto">Choose file <span class=chev>›</span></span></button>
 <div class=alt><button class=under onclick="manual()">Skip for now</button><button class=discover onclick="explore()"><span aria-hidden=true>✦</span> Find what fits me</button></div><div class=checks><span>100% free</span><span>No signup</span><span>Takes 2 min</span></div>
-<p><small>Interactive demo · Sample profiles and awards · <button class=under onclick="example(0)">View demo</button></small></p></div>${lower()}`)
+<p><small>Program availability varies · <button class=under onclick="example(0)">Browse study abroad</button></small></p></div>${lower()}`)
 let f=$('#search'),s=$('#suggest'),clear=$('#clear')
 f.oninput=()=>{input=f.value;s.innerHTML='';clear.hidden=!input;$('#go').disabled=false;$('#go').innerHTML='Next ›';timers.forEach(clearTimeout);$('#upload').disabled=false}
 clear.hidden=!input;clear.onclick=()=>{f.value='';f.oninput();f.focus()}
@@ -115,7 +127,7 @@ function drawIdeas(){
  $('#ideas').innerHTML=`<p class=idea-label aria-live=polite>${ranked.length} ${interestsPicked.length?'ideas for your interests':'ideas to explore'}</p><div class=box>${ranked.map(({i})=>{
  const [area,,title,expense]=ideas[i]
  return `<button class=line onclick="useIdea(${i})">${tile(area,36)}<span><b>${title}</b><small>${expense}</small></span><span aria-hidden=true>›</span></button>`
- }).join('')}</div><p>Example ideas only. Choose one to explore sample funding.</p>`
+ }).join('')}</div><p>Example ideas only. Choose one to explore programs.</p>`
 }
 function useIdea(i){
  const [area,,title]=ideas[i]
@@ -127,17 +139,17 @@ function manual(){dreamScreen()}
 
 function lower(){
 let band=categories.map((x,i)=>`<span class=row>${tile(i,34)}${x}</span>`).join('')
-let faq=[['Is the search free?','Yes. You can try the full demo without a card or account.'],['What happens to my LinkedIn link?','The demo reads your name from the link. Add your background manually or upload a PDF to personalize the results.'],['Can I search without LinkedIn?','Yes. Enter a name, describe your dream, or drop in a PDF or TXT resume.'],['Where does my resume go?','Text is extracted in this tab. The demo does not send your resume to a server.'],['What if my file is a scan?','Use a text-based PDF or paste your experience into the background field.'],['How do you choose matches?','Your goal and category set the main award. Your background and preferred expense help rank the other examples.'],['Are the awards open now?','These are fictional examples. The dates and amounts demonstrate how results will look.'],['Can I combine awards?','Check the rules of each program. The demo excludes overlapping travel awards from the estimate.'],['Will anything be sent?','No. You can review, edit and copy each draft yourself.'],['Can I change my answers?','Use Edit details on the results screen to update your search.'],['Does this guarantee funding?','No. A match is a place to start. Only an award provider can confirm eligibility and funding.']]
-return `<section><h2>One dream. More than one way to fund it.</h2><div class=three>${['7 areas of interest','6 sample matches','1 draft per pick'].map(x=>`<div class=center><h2>${x.split(' ')[0]}</h2>${x.slice(2)}</div>`).join('')}</div><div class=band><div class=ticker><div>${band}</div><div aria-hidden=true>${band}</div></div></div></section>
-<section><h2>Tired of searching<br>and finding dead ends?</h2><p>Start with what you want to do. See what each award could cover.</p><div class=two><div class=box><div class=slim>Searching on your own</div>${['Tuition scholarship|Wrong major','Travel bursary|Closed','Overseas fellowship|Staff only','Student grant|Check location','Research award|Invite only'].map(x=>`<div class="bar pad">${x.split('|')[0]}<small>${x.split('|')[1]}</small></div>`).join('')}</div><div class=box><div class=slim>With FundMyDreams · Example</div><div class=pad>${tile(3)}<h3>Coastal Study Scholarship</h3>Up to $3,000 toward tuition<p>Your semester in Portugal fits the study abroad category. Check whether your host university qualifies.</p><button class=black onclick="example(0)">See this example ›</button></div></div></div><h3>How does it compare?</h3><div class=three>${['Grant directories|Browse listings and check each requirement yourself.','General chat tools|Bring your own shortlist and ask for help with a draft.','FundMyDreams|See costs, requirements and a personal draft together.'].map(x=>`<div class="box pad"><b>${x.split('|')[0]}</b><p>${x.split('|')[1]}</p></div>`).join('')}</div>${cta}</section>
+let faq=[['Is the search free?','Yes. You can try the full demo without a card or account.'],['What happens to my LinkedIn link?','The demo reads your name from the link. Add your background manually or upload a PDF to personalize the results.'],['Can I search without LinkedIn?','Yes. Enter a name, describe your dream, or drop in a PDF or TXT resume.'],['Where does my resume go?','Text is extracted in this tab. The demo does not send your resume to a server.'],['What if my file is a scan?','Use a text-based PDF or paste your experience into the background field.'],['How do you choose matches?','Your background helps suggest ideas. Your chosen category filters the directory.'],['Are the awards open now?','Check each sponsor’s site for current dates and eligibility.'],['Can I combine awards?','Check the rules of each program.'],['Will anything be sent?','No. You can review, edit and copy each draft yourself.'],['Can I change my answers?','Use Edit details on the results screen to update your search.'],['Does this guarantee funding?','No. A match is a place to start. Only an award provider can confirm eligibility and funding.']]
+return `<section><h2>One dream. More than one way to fund it.</h2><div class=three>${['7 areas of interest',programs.length+' programs','1 draft per pick'].map(x=>`<div class=center><h2>${x.split(' ')[0]}</h2>${x.slice(x.indexOf(' ')+1)}</div>`).join('')}</div><div class=band><div class=ticker><div>${band}</div><div aria-hidden=true>${band}</div></div></div></section>
+
 <section><h2>How FundMyDreams works</h2><div class=two>${[['Tell us your dream','I want to spend a semester in Portugal.','What do you need help paying for?'],['Choose your priorities','Mostly tuition and my flight.','Let’s look at scholarships and travel grants.'],['Review the shortlist','Can I use both?','Check the rules for combining awards before you budget.'],['Make the first move','What should I ask?','Here’s a draft you can edit and copy.']].map(([t,q,a],i)=>`<div class="box pad"><h3>${i+1}. ${t}</h3><div class="bubble me">${q}</div><div class=bubble>${a}</div></div>`).join('')}</div>${cta}</section>
 <section><h2>Write like yourself.</h2><div class=checks style="margin:22px"><button class=chip onclick="compare(false)">Generic draft</button><button class=chip aria-pressed=true onclick="compare(true)">FundMyDreams</button></div><div class="box pad mail" id=compare style="max-width:530px;margin:auto">${sample}</div></section>
-<section><h2>Dreams worth funding</h2><p>Explore a sample search.</p><div class=three>${dreams.map((d,i)=>`<button class="box pad examples" onclick="example(${i})">${tile(i)}<h3>${d}</h3><small>See sample matches ↗</small></button>`).join('')}</div></section>
+<section><h2>Dreams worth funding</h2><p>Explore a sample search.</p><div class=three>${dreams.map((d,i)=>`<button class="box pad examples" onclick="example(${i})">${tile(i)}<h3>${d}</h3><small>Browse programs ↗</small></button>`).join('')}</div></section>
 <section class=faq id=faq><h2 style="margin-bottom:28px">Questions, answered.</h2>${faq.map(([q,a],i)=>`<details name=faq ${i?'':'open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}</section><div class=end><section><h2>Find funding for your dream.</h2><p>Start with a name, a resume or an idea.</p>${cta}</section><footer class=bar><button class=brand onclick="topForm()">✺ FundMyDreams</button><button onclick="manual()">Get started</button><button onclick="$('#faq').scrollIntoView()">FAQ</button><button onclick="privacy()">Privacy</button></footer></div>`}
-const sample='Hi Coastal Study team,\n\nI’m planning a marine biology semester in Portugal. My home university will bill me for the tuition. Would that still qualify for your scholarship?\n\nThanks,\nAlex'
+const sample='Hi Gilman Scholarship team,\n\nI’m planning a marine biology semester in Portugal. My home university will bill me for the tuition. Would that still qualify for your scholarship?\n\nThanks,\nAlex'
 function compare(b){$('#compare').textContent=b?sample:'Dear Committee,\n\nI am writing to express my strong interest in this prestigious award. Please provide additional information about eligibility.\n\nSincerely,\nAlex';all('#compare').forEach(x=>[...x.previousElementSibling.children].forEach((el,i)=>el.setAttribute('aria-pressed',i===Number(b))))}
 function privacy(){pop('<h3>Privacy</h3><p>Your résumé stays in this tab. Saved dreams, preferences, reminders and edited drafts use local browser storage until deleted. Calendar exports are separate files. Fonts may load from Google Fonts.</p>')}
-function example(i){clearPlan();goal=dreams[i];cat=categories[i];who='Student';cost='';input=url=bio='';nameText='Alex';build()}
+function example(i){clearPlan();goal=dreams[i];cat=categories[i];who=cost=input=url=bio=nameText=kind='';build()}
 function initials(){return esc((nameText||'My Dream').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase())}
 function ring(value,label=''){return `<div class=ring role=progressbar aria-label=Progress aria-valuenow="${value}"><svg viewBox="0 0 108 108" fill=none stroke-width=2.5><circle cx=54 cy=54 r=52 stroke="#0001"/><circle cx=54 cy=54 r=52 pathLength=100 stroke="#161616" stroke-linecap=round stroke-dasharray=100 stroke-dashoffset="${100-value}"/></svg><div class=avatar>${initials()}</div>${label?`<div class=timer>${label}</div>`:''}</div>`}
 function failure(t,s){show(`<div class=step style="padding-top:75px"><h2>${t}</h2><br>${ring(5,'Try another way')}<p>${s}</p><div class=box><button class=line onclick="$('#file').click()">Upload another resume ›</button><button class=line onclick="dreamScreen()">Enter your background manually ›</button></div><button class=back onclick="home()">Use a different link</button></div>`)}
@@ -163,36 +175,70 @@ show(`<div class=step>${ring(20)}<b class=wrap>${esc(nameText||kind||goal||'Your
 all('.chips').forEach((group,i)=>group.onclick=e=>{let b=e.target;if(b.tagName!=='BUTTON')return;values[i]=values[i]===b.textContent?'':b.textContent;[...group.children].forEach(x=>x.setAttribute('aria-pressed',x.textContent===values[i]));$('.ring circle+circle').style.strokeDashoffset=80-values.filter(Boolean).length*12})
 $('#next').onclick=()=>{[cat,cost,who]=values;goal=$('#plan').value.trim();nameText=$('#nm').value.trim();bio=$('#about').value.trim();if(!cat)cat=categories[detect(goal+' '+bio)]||({Founder:'Startups',Researcher:'Research',Creator:'Art & film',Student:'Study abroad'}[who]||'Community');progress()}}
 function progress(){
-show(`<div class=step style="padding-top:55px"><h2>Finding funding for your dream</h2><br>${ring(10,'0:00 · a few seconds')}<h3 class=wrap>${esc(nameText||cat)}</h3><div class="muted wrap">${esc((goal||cat).slice(0,90))}</div><button class=back onclick="profile()">Read more ›</button><div class=box style="margin-top:24px">${['What stands out','Finding awards','Your first email'].map((x,i)=>`<button class="row line" onclick="profile()" style="opacity:${i?.42:1}">${tile([1,3,4][i])}<div><b>${x}</b><br><small>${[cat,'Checking sample programs','Drafted once you have matches'][i]}</small></div><span class="${i?'':'spin'}"></span>›</button>`).join('')}</div><button class=back onclick="build()">Skip to matches ›</button></div>`)
+show(`<div class=step style="padding-top:55px"><h2>Finding funding for your dream</h2><br>${ring(10,'0:00 · a few seconds')}<h3 class=wrap>${esc(nameText||cat)}</h3><div class="muted wrap">${esc((goal||cat).slice(0,90))}</div><button class=back onclick="profile()">Read more ›</button><div class=box style="margin-top:24px">${['What stands out','Finding programs','Your first email'].map((x,i)=>`<button class="row line" onclick="profile()" style="opacity:${i?.42:1}">${tile([1,3,4][i])}<div><b>${x}</b><br><small>${[cat,'Filtering the directory','Drafted once you have matches'][i]}</small></div><span class="${i?'':'spin'}"></span>›</button>`).join('')}</div><button class=back onclick="build()">Skip to matches ›</button></div>`)
 ;[0,1,2].forEach(i=>later(()=>{let a=all('.line');$('.ring').setAttribute('aria-valuenow',(i+1)*30+10);a[i].lastElementChild.className='done';a[i].lastElementChild.textContent='✓';if(a[i+1]){a[i+1].style.opacity=1;a[i+1].lastElementChild.className='spin'}$('.timer').textContent='0:0'+(i+1)+' · a few seconds';$('.ring circle+circle').style.strokeDashoffset=60-i*30},1000*(i+1)));later(build,3450)}
-function profile(){pop(`<h3>Your search</h3><p class=wrap>${esc([nameText,goal,cat,cost,who,kind].filter(Boolean).join(' · '))}</p><p>${url?'Only the name was read from your link. ':''}Demo matches use your answers and keywords in your background.</p><button class=black onclick="questions()">Edit details</button>`)}
+function profile(){pop(`<h3>Your search</h3><p class=wrap>${esc([nameText,goal,cat,cost,who,kind].filter(Boolean).join(' · '))}</p><p>${url?'Only the name was read from your link. ':''}Programs are grouped by your chosen category.</p><button class=black onclick="questions()">Edit details</button>`)}
 
 
 function build(saved=null){
-if(!cat)cat=categories[detect(goal)]||'Community'
-let i=Math.max(0,categories.indexOf(cat)),role=who||(/research/i.test(bio)?'Researcher':/student/i.test(bio)?'Student':'Explorer')
-awards=[[[ 'Coastal Study Scholarship',3000,'Tuition','A host university acceptance letter'],['Open Forum Fellowship',850,'Registration','An accepted presentation'],['First Take Fund',2200,'Studio time','Two original demos'],['Launch Lab Grant',4000,'Prototyping','A prototype budget'],['Field Notes Fellowship',3500,'Fieldwork','A research proposal'],['Frame One Fund',1800,'Production','A portfolio'],['Neighborhood Maker Grant',1500,'Materials','A community partner']][i],[role+' Mobility Stipend',600,'Travel','A travel plan and proof of '+role.toLowerCase()+' status'],['Wayfinder Travel Grant',450,'Travel','An itinerary and cost estimate'],['Toolbox Fund',900,'Equipment','A quote for each item'],['Open Path Bursary',1200,'Living costs','A monthly budget'],['Bright Start Scholarship',2000,'Tuition','Enrollment in a qualifying course']].map(([title,n,type,rule],j)=>({title,n,type,rule,j,date:['March 10','April 8','May 1','May 12','June 3','June 15'][j]})).sort((a,b)=>Number(b.type===cost)-Number(a.type===cost))
-chosen=new Set(awards.filter(a=>a.j!==2).map(a=>a.j));current=awards[0].j;edits={}
-if(saved){chosen=new Set(saved.ids);edits=saved.edits;for(const a of awards){const t=saved.titles.find(x=>x[0]===a.j);if(t)a.title=esc(t[1])}}
-show(`<div class=results><div class=row><div class=stack>${awards.slice(0,5).map((a,i)=>tile(a.j,45,'rotate:'+(i-2)*9+'deg')).join('')}</div><h1 class=wrap>${nameText?esc(nameText.split(' ')[0])+', ':''}6 ways to fund your dream</h1></div><div class=bar style="margin:12px 0"><span class=muted>Choose the awards you want a draft for. All awards, amounts and deadlines are fictional.</span><button onclick="profile()">${initials()} &nbsp; Edit details ›</button></div>${planning()}<div class=grid><div class=box><div class="bar slim"><span id=count></span><button class=under id=every></button></div>${awards.map((a,i)=>`<article class="option reveal" style="animation-delay:${i*.065}s">${tile(a.j)}<div><button class=claim onclick="toggle(${a.j})"></button><button style="text-align:left" onclick="preview(${a.j})"><b>${a.title}</b></button> <span class=tag>${a.type}</span><div class=muted>Up to ${money(a.n)} · Due ${a.date}, 2027</div><p>${a.j===0?cat+' is the focus of this award.':a.type===cost?'This covers your top expense.':'Consider this if you need help with '+a.type.toLowerCase()+'.'} <button class=under onclick="expand(this)">Details ⌄</button></p><div hidden class=more><small>Check eligibility</small><p>${a.rule} required. ${[1,2].includes(a.j)?'The two travel awards cannot be combined.':''}</p><button class=chip onclick="preview(${a.j});$('#draft').scrollIntoView({block:'center',behavior:'smooth'})">Preview email ›</button></div></div></article>`).join('')}<div class=pad id=total></div></div><aside class=box id=draft></aside></div><div class=bar><button onclick="questions()">← Edit details</button><button class=black onclick="reset()">New dream</button><button onclick="privacy()">Privacy</button></div></div>`)
-$('#every').onclick=()=>{dirty();if(chosen.size===6)chosen.clear();else awards.forEach(a=>chosen.add(a.j));sync()};sync();dates()}
-function expand(b){let el=b.parentElement.nextElementSibling;el.hidden=!el.hidden;b.textContent=el.hidden?'Details ⌄':'Less ⌃';if(!el.hidden)el.classList.add('enter')}
-function toggle(j){dirty();if(chosen.has(j))chosen.delete(j);else{chosen.add(j);current=j}sync()}
+ awards=programs.map((p,j)=>({...p,j})).filter(p=>p.areas.includes(String(categories.indexOf(cat))))
+ chosen=new Set(saved?.version===2?saved.ids:[])
+ if(saved){edits=saved.version===2?saved.edits:{};notes=saved.notes||{}}
+ show(`<div class=results><div class="row heading"><div class=stack>${awards.slice(0,4).map((a,i)=>tile(i,40,'rotate:'+(i-2)*9+'deg')).join('')}</div><h1 class=wrap>${esc(goal||cat)}</h1></div>
+ <div class="bar tools"><span>${awards.length} programs · ${esc(cat)} · <button class=under onclick="questions()">Edit details</button></span><div class=row><small id=saveStatus></small><button class=black onclick="savePlan()">Save dream</button></div></div>
+ <div class=grid><div class=box id=matches><div class="slim">Grouped by interest. Check eligibility, dates and terms with each sponsor.</div>
+ ${awards.map((a,i)=>`<article id="program${a.j}" class="option reveal" style="animation-delay:${i*.035}s">${tile(i%7)}<div>
+ <button class=claim onclick="toggle(${a.j})" aria-label="Bookmark ${esc(a.title)}"></button>
+ <button class=programTitle onclick="preview(${a.j},true)"><b>${esc(a.title)}</b></button>
+ <p><a href="https://${a.site}" target="_blank" rel="noopener noreferrer">${a.site.split('/')[0]} ↗</a></p>
+ <div class=row><button class=under onclick="preview(${a.j},true)">Edit email</button><button class=under onclick="remind(${a.j})">+ Deadline</button></div></div></article>`).join('')}</div>
+ <aside class=box id=draft></aside></div>
+ <div id=dates></div>${planning()}
+ <div class=bar><button onclick="reset()">New dream</button><button onclick="privacy()">Privacy</button></div></div>`)
+ sync();dates();coverage();preview(awards.find(a=>chosen.has(a.j))?.j??awards[0].j)
+}
+function toggle(j){
+ if(chosen.has(j))chosen.delete(j);else chosen.add(j)
+ sync();savePlan()
+}
 function sync(){
-let n=chosen.size,sum=0
-all('.option').forEach((el,i)=>{let a=awards[i],on=chosen.has(a.j),b=el.querySelector('.claim');el.classList.toggle('selected',on);b.classList.toggle('gold',a.type===cost);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Saved':'Save';if(on&&!(a.j===2&&chosen.has(1)))sum+=a.n})
-$('#count').textContent=n+' of 6 saved';$('#every').textContent=n===6?'Clear all':'Save all 6';$('#total').innerHTML=`<h3>${money(sum)} combined sample limits · $0 awarded</h3><small>Before budget caps. Check eligibility and stacking rules. ${chosen.has(1)&&chosen.has(2)?'Lower travel award excluded.':''}</small>`
-coverage();preview(chosen.has(current)?current:[...chosen][0])}
-const award=j=>awards.find(a=>a.j===j)
-function draft(j){let a=award(j);return edits[j]??`Hi ${a.title} team,\n\n${who&&who!=='Other'?'I’m a '+who.toLowerCase()+' and I’m':'I’m'} looking for help with ${a.type.toLowerCase()} for my ${cat.toLowerCase()} plans.${goal?'\n\nMy goal is to '+goal.replace(/^I (want|plan|hope) to /i,'').replace(/^./,x=>x.toLowerCase()).replace(/[.!?]+$/,'')+'.':''}\n\nI saw that your program offers up to ${money(a.n)}. Would you need the following with the initial application, or could I send it later?\n\n${a.rule}\n\nThanks,\n${nameText||'[Your name]'}`}
-function preview(j){
-let box=$('#draft'),a=award(j);current=j
-if(!a){box.innerHTML='<div class=pad>Save a match to start your draft.</div>';return}
-box.innerHTML=`<div class=slim>💌 &nbsp; Sample email · Written for you</div><div class="row pad">${tile(j,26)} To the ${a.title} team</div><div class=pad>Subject &nbsp; <b>${cat} funding question</b></div><div class=pad><div class="mail clip">${'<div class=skeleton></div>'.repeat(6)}</div><button class=back onclick="review(${j})">Read full email ›</button><button class=chip onclick="application(${j})">Draft application</button></div><div class="center pad"><small>Review a draft for each award you save.</small><button class=action onclick="review(${chosen.has(j)?j:[...chosen][0]})" ${chosen.size?'':'disabled'}>Review ${chosen.size} draft${chosen.size===1?'':'s'}</button><small>Nothing is sent automatically</small></div>`
-let m=$('.mail');later(()=>{m.textContent=draft(j);m.classList.add('enter')},580)}
-function review(j){let ids=[...chosen],k=ids.indexOf(j)
-pop(`<h3>${award(j).title}</h3><small>Sample draft · Edit before copying</small><textarea rows=12 aria-label="Email draft">${esc(draft(j))}</textarea><div class=bar><button class=chip id=copy>Copy email</button>${k>=0&&ids.length>1?`<button class=black onclick="review(${ids[(k+1)%ids.length]})">Next draft ›</button>`:''}</div>`)
-let t=$('dialog textarea');t.oninput=()=>{dirty();edits[j]=t.value;if(current===j)$('.mail').textContent=t.value};$('#copy').onclick=async e=>{let b=e.target;try{await navigator.clipboard.writeText(t.value);b.textContent='Copied ✓'}catch{t.select();b.textContent='Selected · Copy manually'}}}
+ all('.option').forEach((el,i)=>{
+ const b=el.querySelector('.claim'),on=chosen.has(awards[i].j)
+ b.textContent=on?'✓ Saved':'Save';b.setAttribute('aria-pressed',String(on))
+ })
+}
+function draft(j){
+ const a=programs[j]
+ return edits['body'+j]??`Hello ${a.title} team,\n\nMy goal is to ${goal?goal.replace(/^I (want|plan|hope) to /i,'').replace(/^./,x=>x.toLowerCase()).replace(/[.!?]+$/,''):'explore opportunities in '+cat.toLowerCase()}.\n\nCould you let me know whether ${cost&&cost!=='Any'?cost.toLowerCase()+' costs for this project are eligible':'this is a fit for your program'} and when the next application window opens? I’d appreciate a link to the current requirements.\n\nThank you,\n${nameText||'[Your name]'}`
+}
+function preview(j,focus=false,app=false){
+ current=j
+ const a=programs[j],box=$('#draft'),k='p'+j
+ all('.option').forEach(el=>el.classList.toggle('selected',el.id==='program'+j))
+ const statement=notes[k]??`My goal is to ${goal||'explore '+cat.toLowerCase()}.\n\nMy relevant experience includes [specific experience and outcome].\n\nWith support for ${cost&&cost!=='Any'?cost.toLowerCase():'[expense]'}, I would [milestone and timeline].\n\nI would measure the impact by [outcome].`
+ box.innerHTML=`<div class="bar slim"><button aria-pressed="${!app}" onclick="preview(${j})">Email</button><button aria-pressed="${app}" onclick="preview(${j},false,true)">Application</button></div>
+ <div class="pad wrap"><b>${esc(a.title)}</b></div>
+ ${app?'':`<label class="row pad">Subject <input id=subject aria-label="Email subject" value="${esc(edits['subject'+j]??cat+' funding inquiry')}"></label>`}
+ <div class=pad><textarea class=mail id=letter aria-label="${app?'Application':'Email body'}" rows=10>${esc(app?statement:draft(j))}</textarea></div>
+ <div class="bar pad"><button class=under onclick="savePlan()">Save draft</button><button class=black id=copy>Copy ${app?'application':'email'}</button></div>`
+ const body=$('#letter')
+ if(!app)$('#subject').oninput=e=>{edits['subject'+j]=e.target.value;dirty()}
+ function fit(){body.style.height='auto';body.style.height=body.scrollHeight+6+'px'}
+ body.oninput=()=>{if(app)notes[k]=body.value;else edits['body'+j]=body.value;dirty();fit()}
+ if(matchMedia('(max-width:740px)').matches)$('#program'+j).after(box)
+ fit()
+ $('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(app?body.value:'Subject: '+$('#subject').value+'\n\n'+body.value);b.textContent='Copied ✓'}catch{body.select();b.textContent='Body selected · Copy manually'}}
+ if(focus){box.scrollIntoView({block:'nearest'});body.focus({preventScroll:true})}
+}
+function resizeEditor(){
+ const box=$('#draft'),body=$('#letter')
+ if(!body)return
+ if(!matchMedia('(max-width:740px)').matches&&box.parentElement.id==='matches')$('.grid').append(box)
+ body.style.height='auto';body.style.height=body.scrollHeight+6+'px'
+}
+window.addEventListener('resize',resizeEditor)
+document.fonts?.ready.then(resizeEditor)
+
 const signals=[
  /abroad|semester|language|exchange|international/gi,
  /conference|speaker|symposium|presentation|networking/gi,
@@ -263,10 +309,7 @@ const programs=[
  ['6','www.rotary.org','Rotary District Grants|Rotary Global Grants'],
  ['6','www.epa.gov','Environmental Education Grants']
 ].flatMap(([areas,site,titles])=>titles.split('|').map(title=>({areas,site,title})))
-function leads(){
- const list=programs.filter(p=>p.areas.includes(String(categories.indexOf(cat))))
- return `<details class="box pad"><summary><b>${list.length} program leads for ${cat} ↗</b></summary><p>Unverified directory · Some programs serve organizations or offer investment. Check current availability, terms and eligibility on each sponsor’s site. Excluded from totals.</p>${list.map(p=>`<div class=part><a href="https://${p.site}" target="_blank" rel="noopener noreferrer">${p.title} ↗</a><small> · ${p.site.split('/')[0]}</small><div><button class=under onclick="application('p${programs.indexOf(p)}')">Draft application</button> · <button class=under onclick="remind(${programs.indexOf(p)})">Add deadline</button></div></div>`).join('')}</details>`
-}
+
 let budget={},notes={},reminders=[],savedId=''
 const key='fundmydreams.v1'
 function readPlans(){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return []}}
@@ -277,7 +320,7 @@ function storePlans(plans){
 function savePlan(){
  const plans=readPlans()
  if(!savedId)savedId=Date.now().toString()
- const plan={id:savedId,goal,cat,cost,who,budget,notes,edits,reminders,ids:[...chosen],titles:awards.map(a=>[a.j,a.title])}
+ const plan={version:2,id:savedId,goal,cat,cost,who,budget,notes,edits,reminders,ids:[...chosen]}
  if(storePlans([plan,...plans.filter(p=>p.id!==savedId)]))$('#saveStatus').textContent='Saved on this device'
 }
 function clearPlan(){budget={};notes={};reminders=[];savedId='';edits={}}
@@ -296,22 +339,17 @@ function restore(i){
  build(p)
 }
 function planning(){
- return `<div class="box pad plan"><small>DEMO · FICTIONAL AWARDS</small><h3 class=wrap>${esc(goal||cat)}</h3><p>Enter your estimated costs in USD. Sample coverage is capped at each expense.</p><div class=expenses>${[...new Set(awards.map(a=>a.type))].map((t,i)=>`<label>${t}<input aria-label="${t} budget" type=number min=0 step=1 max=10000000 placeholder="Estimate" value="${esc(budget[t]??'')}" data-expense="${t}"><small id="expense${i}"></small></label>`).join('')}</div>
- <div id=balance aria-live=polite></div><div class=bar><button class=black onclick="savePlan()">Save dream</button><button class=chip onclick="remind()">+ Deadline</button><small id=saveStatus></small></div><small>Saves your plan, reminders and edited drafts on this device. Résumé text isn’t saved separately.</small><div id=dates></div></div>${leads()}`
+ return `<details class="box pad plan"><summary>Optional budget</summary><p>Your own estimates in USD. Program amounts are unverified.</p><div class=expenses>${costs.filter(x=>x!=='Any').map(t=>`<label>${t}<input data-expense="${t}" type=number min=0 step=1 placeholder="Estimate" value="${esc(budget[t]??'')}"></label>`).join('')}</div><div id=balance></div><button class=chip onclick="savePlan()">Save budget</button></details>`
 }
 function coverage(){
- let total=0,covered=0,has=false
- const allocations={}
- for(const a of awards)if(chosen.has(a.j)&&!(a.j===2&&chosen.has(1)))allocations[a.type]=(allocations[a.type]||0)+a.n
- all('[data-expense]').forEach((el,i)=>{
- const t=el.dataset.expense,cap=allocations[t]||0
- const entered=el.value!==''&&el.validity.valid
- if(entered){has=true;total+=+el.value;covered+=Math.min(+el.value,cap)}
- $('#expense'+i).textContent=entered?money(Math.min(+el.value,cap))+' potential':el.validity.valid?money(cap)+' available in demo':'Enter a whole amount ≥ 0'
- el.oninput=()=>{if(el.validity.valid)budget[t]=el.value;dirty();coverage()}
+ let total=0
+ all('[data-expense]').forEach(el=>{
+ if(el.validity.valid)total+=Number(el.value)
+ el.oninput=()=>{if(el.validity.valid)budget[el.dataset.expense]=el.value;dirty();coverage()}
  })
- $('#balance').textContent=has?money(covered)+' potential of '+money(total)+' entered · '+money(total-covered)+' gap · $0 awarded':'Enter an expense to see the funding gap.'
+ $('#balance').textContent=money(total)+' estimated expenses'
 }
+
 function dirty(){if($('#saveStatus'))$('#saveStatus').textContent='Unsaved changes'}
 function remind(index){
  pop(`<h3>Add a deadline</h3><p>Use a date you checked with the sponsor. Import the calendar file for a one-week reminder.</p><form id=reminder><input required maxlength=90 aria-label="Program" placeholder="Program name" value="${esc(programs[index]?.title||'')}"><input required type=date aria-label="Deadline"><button class=action>Save deadline</button></form>`)
@@ -327,14 +365,6 @@ function calendar(i){
  const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FundMyDreams//EN','BEGIN:VEVENT','UID:'+r.id+'@fundmydreams.local','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d,'SUMMARY:'+title,'BEGIN:VALARM','TRIGGER:-P7D','ACTION:DISPLAY','DESCRIPTION:Funding deadline in one week','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n')
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='deadline.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
-}
-function application(j){
- const lead=typeof j==='string'?programs[Number(j.slice(1))]:null
- const a=lead?{title:lead.title,type:cost&&cost!=='Any'?cost:cat,rule:'[check the sponsor’s instructions]'}:award(j),purpose=(goal||cat).replace(/^I want to /i,'')
- const template=`My goal is to ${purpose[0].toLowerCase()+purpose.slice(1).replace(/[.!?]+$/,'')}.\n\n${who&&who!=='Other'?'As a '+who.toLowerCase()+', I bring ':'My relevant experience includes '}[specific project and result].\n\nI am requesting ${!lead&&budget[a.type]>0?money(Math.min(a.n,+budget[a.type])):'[amount]'} for ${a.type.toLowerCase()}. This would allow me to [milestone and timeline].\n\nI will measure progress by [outcome]. I plan to document my eligibility with the required evidence below.`
- pop(`<h3>${esc(a.title)}</h3><p>Sample application · Replace brackets and check each claim. Required evidence — ${esc(a.rule)}.</p><textarea rows=14 aria-label="Application">${esc(notes[j]??template)}</textarea><button class=action id=copyApp>Copy application</button><button class=back onclick="savePlan();modal.close()">Save dream with draft</button>`)
- const t=$('dialog textarea');notes[j]=t.value;t.oninput=()=>{notes[j]=t.value;dirty()}
- $('#copyApp').onclick=async e=>{try{await navigator.clipboard.writeText(t.value);e.target.textContent='Copied ✓'}catch{t.select();e.target.textContent='Selected · Copy manually'}}
 }
 
 home()
