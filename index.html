@@ -1,134 +1,130 @@
-<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FundMyDreams · Funding explorer</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>FundMyDreams · Find funding for your dream</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;color:#183f35;font:16px/1.5 system-ui;background:linear-gradient(#dfeee4,#fcf8e9 73%) fixed;min-height:100svh}
-button,input,textarea{font:inherit;color:inherit}
-button,summary{cursor:pointer}
-button{border:none;background:none;padding:9px 14px;font-weight:550;border-radius:28px;font-size:14px}
-button:hover,summary:hover{background:#e5efdf}
-header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-header{padding:24px 5%}
-#home{font:bold 23px Georgia;padding:0;letter-spacing:-1px}
-#home span{color:#bb662e;font-size:29px;vertical-align:middle}
-main{width:min(630px,92%);margin:clamp(35px,8vh,120px) auto;text-align:center;padding-bottom:100px}
-h1,h2{font:normal clamp(40px,6vw,72px)/1 Georgia;letter-spacing:-.055em;margin:0 auto 20px}
-i{color:#397758}
-h2{font-size:clamp(35px,5vw,54px)}
-p{color:#466157;margin:12px auto 26px}
-.card{background:#fffef9fa;border:1px solid white;padding:22px;border-radius:25px;box-shadow:0 12px 35px #29482b15,0 1px 5px #35443318;text-align:left;margin:16px auto}
-textarea{width:100%;border:none;background:transparent;resize:vertical;font-size:18px;min-height:82px;padding:4px}
-.cta{background:#194e3f;color:white;padding:13px 22px;box-shadow:0 3px #10382f}
-.cta:hover{background:#2b6653}
-small{font-size:13px;color:#51665a}
-.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-bottom:20px}
-.chips button,select,.file{border:1px solid #becfbe;background:#fffdf4cb;padding:8px 13px;border-radius:22px;font:14px system-ui;color:inherit;cursor:pointer}
-.chips button:hover,.file:hover{background:white;border-color:#37624d}
-svg{position:fixed;bottom:0;left:0;width:100%;height:48vh;z-index:-1}
-summary{font-weight:600;padding:6px}
-details p{margin:12px 6px}
-strong{font:32px Georgia}
-label{display:block;margin-bottom:12px}
-select{max-width:100%}
-#profile{border:1px solid #d5ded4;border-radius:12px;padding:10px;font-size:16px}
-#goal{overflow-wrap:anywhere}
-@media(max-width:600px){header{padding:18px 4%}#home{font-size:19px}main{margin-top:5vh}h1{font-size:11vw}.card{padding:15px}.chips button{font-size:12px;padding:8px}svg{height:31vh}p{font-size:15px}.cta{padding:12px 16px}}
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Libertinus+Serif&display=swap');
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 Geist,Arial,sans-serif;color:#131315;letter-spacing:-.02em}button,input,textarea{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none;padding:0;min-width:0}button,summary{cursor:pointer}button{transition:.18s}button:hover{filter:brightness(.93)}button:active{scale:.97}button:disabled{opacity:.55;cursor:default}input{flex:1;font-size:16px;outline:none}input::placeholder{color:#999}small,p,.muted{color:#737375}small{font-size:12px}p{margin:7px 0 22px}h1,h2,.brand,.serif{font:400 60px/1.04 'Libertinus Serif',Georgia,serif;letter-spacing:-.045em;margin:0}h2{font-size:44px}h3{margin:6px 0;font-size:18px}
+.sky{position:absolute;inset:0 0 auto;height:max(760px,100vh);z-index:-1;overflow:hidden;background:linear-gradient(transparent 27%,#ffffff66 54%,white 98%),radial-gradient(ellipse at 0% 40%,#fffffcee,transparent 58%),linear-gradient(155deg,#e1ecef,#c5d5df 44%,#c9e2e8 70%)}
+.sky svg{width:100%;height:100%;animation:drift 20s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(-1%) scale(1.05)}}header{height:64px;display:flex;align-items:center;padding:0 26px}.brand{font-size:21px}.brand b{color:#9e2224;filter:drop-shadow(0 2px 3px #83251f33)}
+.hero,.step,.center{text-align:center}.hero{max-width:540px;margin:auto;padding:43px 0 90px}.arc{height:89px;display:flex;justify-content:center;align-items:flex-start;gap:4px}.tile{display:inline-grid;place-items:center;background:var(--bg);color:white;width:var(--w,40px);height:var(--w,40px);border-radius:24%;font:600 calc(var(--w,40px)*.59)/1 Georgia;box-shadow:inset 0 2px 5px #fff4,0 6px 12px #24253a21;flex:none}
+.arc .tile{margin-top:var(--y);rotate:var(--r);animation:float 3s ease-in-out infinite alternate;animation-delay:var(--delay)}.arc .tile:nth-child(1),.arc .tile:nth-child(7){filter:blur(1.5px);opacity:.65}.arc .tile:nth-child(2),.arc .tile:nth-child(6){filter:blur(.65px);opacity:.9}
+@keyframes float{to{transform:translateY(-6px) rotate(4deg)}}.seal{display:flex;align-items:center;justify-content:center;gap:9px;margin:17px auto 16px;font-size:12px;font-weight:600;line-height:1.35}.seal span{color:#e8ae36;letter-spacing:2px;font-size:14px}.seal svg:last-child{transform:scaleX(-1)}
+.lead{font-size:18px;line-height:1.5;color:#53565a;margin:15px auto 31px;max-width:405px}.row,.pill,.bar,.action{display:flex;align-items:center;gap:10px}.bar,.action{justify-content:space-between}.pill{border-radius:50px;background:#fff;border:1px solid #14141422;width:100%;height:62px;padding:6px 6px 6px 20px;box-shadow:0 18px 26px -16px #2222;transition:.2s;font-size:15px}.pill:focus-within,.drop{border-color:#262626;box-shadow:0 0 0 3px #0001,0 12px 20px -10px #0002}.in{background:#1768ad;color:white;border-radius:2px;font:bold 19px/21px Arial;width:21px}.black,.action{background:linear-gradient(#2c2c2e,#101012);color:white;border-radius:40px;padding:0 20px;height:48px;box-shadow:0 5px 13px #0003;font-weight:500}.black:hover,.action:hover{transform:translateY(-2px);box-shadow:0 8px 18px #0003}.chev{font:22px/1 Arial;margin-left:7px;vertical-align:-1px}.soft,.chip,.tag{background:#f4f4f4;border-radius:40px;padding:9px 14px}.soft{padding:13px 17px;font-size:14px}.tag{padding:3px 7px;font-size:11px;color:#666}#clear{padding:5px;width:32px}.or{margin:11px 16px;color:#929292;font-size:12px}.or:before,.or:after{content:'';flex:1;height:1px;background:#0002}.under{text-decoration:underline;text-underline-offset:3px}.alt{color:#777;font-size:13px;margin:15px auto 20px}.checks,.chips,.stack{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.checks span{border:1px solid #0001;padding:5px 11px 5px 5px;border-radius:30px;background:#fffc;font-weight:500}.checks span:before,.done{content:'✓';display:inline-grid;place-items:center;color:white;background:#40874a;width:19px;height:19px;border-radius:100%;margin-right:6px;font-size:12px}
+.box,dialog{background:white;border:1px solid #0001;border-radius:22px;overflow:hidden;box-shadow:0 2px 4px #00000003;text-align:left}.pad,.line,.part{padding:16px}.line,.part{width:100%;text-align:left}.line:hover,.option:hover{background:#f9f9f8}.box>*+*,details+details{border-top:1px solid #0001}#suggest:not(:empty){margin-top:10px;box-shadow:0 12px 28px #0001;animation:enter .32s both}.line div{flex:1;min-width:0}.wrap{overflow-wrap:anywhere}main{overflow:clip}.enter,.reveal{animation:enter .42s both cubic-bezier(.2,.8,.2,1)}@keyframes enter{from{opacity:0;transform:translateY(14px)}}.step{max-width:468px;margin:14px auto 65px}.step h2{font-size:30px}.step .left{text-align:left;margin-top:35px}.ring{width:108px;height:108px;position:relative;margin:0 auto 15px;display:grid;place-items:center}.ring svg{position:absolute;inset:0;rotate:-90deg}.ring circle+circle{transition:stroke-dashoffset .6s}.avatar{background:#161619;color:white;border-radius:100%;display:grid;place-items:center;width:92px;height:92px;font:32px Georgia}.timer{position:absolute;bottom:-6px;background:white;border-radius:20px;white-space:nowrap;box-shadow:0 2px 9px #0002;padding:4px 11px;font-size:11px}.pulse{display:inline-block;background:#34705e;border-radius:100%;width:7px;height:7px;animation:pulse 1s infinite alternate;margin-right:6px}@keyframes pulse{to{opacity:.3}}.chips{justify-content:start;margin-top:12px}.chip[aria-pressed=true]{color:white;background:#151515}.action{width:100%;margin-top:22px;font-size:16px;height:54px;padding-right:6px}.action:after{content:'›';font:24px/42px Arial;width:42px;border-radius:100%;background:white;color:black;text-align:center}.back{margin-top:17px;color:#666}.step input,.step textarea,dialog textarea{width:100%;border:1px solid #ddd;padding:12px;border-radius:14px;margin-top:8px;font-size:16px}.step textarea{min-height:88px}.spin{width:18px;height:18px;border:2px solid #ddd;border-right-color:black;border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.results,section,footer{max-width:1120px;padding:32px 20px;margin:auto}.results h1{font-size:39px}.stack{gap:0;flex-wrap:nowrap;padding-left:9px}.stack .tile{margin-left:-10px;border:2px solid white}.grid{display:grid;grid-template-columns:1.48fr 1fr;gap:30px;margin:25px auto;align-items:start}.grid>*{min-width:0}.grid aside{position:sticky;top:15px}.option{padding:17px 18px;display:flex;gap:14px;align-items:flex-start}.selected{background:#f8f6f0}.claim{float:right;margin-left:8px;font-size:13px;padding:8px 15px;background:#eee;border-radius:30px}.selected .claim{background:#141414;color:white}.selected .gold{background:#dab046;color:#271c06}.option b{font-size:16px}.option p{margin:5px 0;color:#333}.option .more{padding:12px 0;margin-top:12px;border-top:1px solid #0001}.option>div{flex:1;min-width:0}.mail{white-space:pre-line;line-height:1.65;overflow-wrap:anywhere}.clip{max-height:194px;overflow:hidden;mask-image:linear-gradient(black 70%,transparent)}.slim{padding:12px 20px;color:#666;font-size:13px;background:#faf9f7}.skeleton{height:10px;margin:10px 0;border-radius:12px;background:linear-gradient(90deg,#eee,#fafafa,#eee);background-size:200%;animation:shine 1s linear infinite}@keyframes shine{to{background-position:-200%}}dialog{max-width:min(94vw,520px);padding:24px;overflow:auto}dialog[open]{animation:enter .25s}dialog::backdrop{background:#15192855;backdrop-filter:blur(5px)}
+section{padding:80px 20px;text-align:center;max-width:980px}.band{overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 15%,black 85%,transparent);margin:38px auto}.ticker{display:flex;width:max-content;animation:scroll 32s linear infinite}.ticker div{display:flex;gap:44px;padding-right:44px;align-items:center;font:23px Georgia;color:#555}@keyframes scroll{to{transform:translateX(-50%)}}.band:hover *{animation-play-state:paused}.two,.three{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:32px auto;text-align:left}.three{grid-template-columns:repeat(3,1fr)}.two .box,.three .box,section>.box{box-shadow:0 12px 45px #24252a0c}.two .pad,.three .pad{padding:24px}.bubble{margin:14px 0;width:fit-content;max-width:88%;padding:10px 16px;background:#eee;border-radius:20px 20px 20px 4px}.bubble.me{background:#1784fa;color:white;margin-left:auto;border-radius:20px 20px 4px}.faq{max-width:710px}.faq details{text-align:left}.faq summary{list-style:none;padding:18px 0;font-size:16px;font-weight:500}.faq summary:after{content:'+';float:right}.faq details[open] summary:after{content:'−'}.faq p{animation:enter .25s}.fade{opacity:0;transform:translateY(25px);transition:.65s}.fade.visible{opacity:1;transform:none}.end{background:linear-gradient(white,#deecf1)}footer{padding-bottom:54px}.examples{transition:.25s}.examples:hover{transform:translateY(-5px)}[hidden]{display:none!important}
+@media(max-width:740px){header{height:56px;padding:0 16px}.brand{font-size:19px}.hero,.step{width:calc(100% - 32px)}.hero{padding-top:35px}.arc{transform:scale(.88);height:76px}.seal{margin:12px 0}h1{font-size:clamp(34px,10.4vw,51px)}.lead{font-size:16px;margin:14px auto 25px}.pill{height:56px;padding-left:14px;font-size:14px;gap:7px}.pill .black,.soft{padding:0 13px;height:43px;font-size:13px}.pill .tag{display:none}.checks{font-size:12px;gap:4px}.checks span{padding-right:7px}.checks span:before{width:15px;height:15px;margin-right:3px}.grid,.two,.three{grid-template-columns:1fr}.results{padding:20px 12px}.results h1,h2{font-size:34px}.results>.row,.results>.bar{display:block}.results>.bar>button{display:block;margin-top:10px}.results>.bar>.muted{display:block}.stack{justify-content:start;margin-bottom:12px}.option{padding:14px 10px;gap:9px}.option .tile{--w:31px!important}.option b{font-size:15px}.claim{padding:7px 10px;font-size:12px}.chip{padding:9px 12px;font-size:13px}section{padding:50px 16px}.mobile{display:block!important;position:sticky;bottom:10px;z-index:3}.grid aside{position:static}.step h2{font-size:27px}.hero .pill input{font-size:16px}.hero .pill input::placeholder{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}}
 </style>
-<svg viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
-<defs>
-<path id="tree" d="M0 0Q-16 -23 0 -99Q17 -22 0 0" fill="#356353"/>
-<g id="house"><path fill="#fff5ce" d="M0 0v-24h42V0"/><path fill="#ce7853" d="M-5 -24l10 -12h31l11 12"/><path fill="#476353" d="M17 0v-15h8V0M5 -10v-6h5v6"/></g>
-</defs>
-<circle cx="1195" cy="170" r="95" fill="#ffdb9c"/>
-<path fill="#c6d9c4" d="M0 75Q140 100 380 265L740 328 1010 236 1145 202 1280 126 1440 100V400H0"/>
-<path fill="#9bbba4" d="M0 182Q255 145 656 375Q980 198 1440 187V400H0"/>
-<use href="#tree" x="1259" y="262"/><use href="#house" x="1273" y="254"/><use href="#house" x="1306" y="261"/>
-<path fill="#759b77" d="M1440 203Q1050 289 690 400H1440"/>
-<use href="#tree" x="96" y="252"/><use href="#tree" x="121" y="268"/>
-<path fill="#507f66" d="M0 209Q210 276 810 400H0"/>
-<path fill="#305b50" d="M0 312Q282 328 440 400H0M1440 277Q1285 293 1020 400H1440"/>
-<path fill="#f3d9a2" d="M1072 400Q1340 311 1230 296Q1150 280 1287 254Q1178 280 1251 290Q1395 315 1154 400"/>
-<path stroke="#486c5c" stroke-width="3" fill="none" d="M176 63q12 -4 19 6q6 -13 19 -13M224 36q9 -3 15 5q5 -10 15 -10M232 91q8 -3 13 4q4 -9 13 -9"/>
-</svg>
-<header><button id="home"><span>✦</span> FundMyDreams</button><button id="demo">View demo ↗</button></header>
-<main tabindex="-1"></main>
+<div class=sky aria-hidden=true><svg viewBox="0 0 1100 760" preserveAspectRatio="none"><defs>
+<filter id="cloud"><feTurbulence baseFrequency=".014" numOctaves="5" seed="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="42"/><feGaussianBlur stdDeviation="3"/></filter>
+<linearGradient id="mist" x2="0" y2="1"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient></defs>
+<g filter="url(#cloud)" fill="url(#mist)"><path d="M-60 360Q30 325 80 436Q144 391 213 480Q300 453 340 541Q486 528 560 670Q640 521 761 570Q850 463 950 519Q944 428 1031 418Q1037 314 1160 336V770H-60Z"/><path opacity=".6" d="M-60 190Q34 203 71 339Q153 341 202 424Q287 404 348 507L-40 646Z"/><ellipse cx="22" cy="3" rx="150" ry="76" fill="#fff9d9" opacity=".65"/></g><path fill="#fff" opacity=".65" d="M869 409q18 5 21 12q5-6 18-11q-15 12-18 20Z"/></svg></div>
+<header><button class=brand onclick="reset()"><b>✺</b> FundMyDreams</button></header><main></main><dialog></dialog><input type=file hidden id=file accept=".pdf,.txt">
 <script>
-const $=s=>document.querySelector(s), main=$('main')
-let dream='',bio='',kind=0
-const examples=['Study abroad','Attend a conference','Start a project']
-const prompts=['Study marine biology in Portugal for a semester','Present my research at a conference in Berlin','Start a community photography project']
-function show(html){
- main.innerHTML=html
- window.scrollTo(0,0)
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],main=$('main'),modal=$('dialog'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),money=n=>'$'+n.toLocaleString('en-US')
+const colors=['#303432','#fff','#151519','linear-gradient(145deg,#968aff,#4931fa 75%)','#edf451','#22262c','#fff'],icons=['✳','◈','✈','▰','◒','◩','Ⅱ']
+function tile(i,w=40,style=''){return `<span aria-hidden=true class=tile style="--bg:${colors[i]};--w:${w}px;color:${[1,4,6].includes(i)?'#242529':'white'};${style}">${icons[i]}</span>`}
+let goal='',bio='',nameText='',url='',cat='',cost='',who='',input='',stage=0,kind='',chosen,awards,current,edits={},timers=[]
+const later=(f,t)=>timers.push(setTimeout(f,matchMedia('(prefers-reduced-motion:reduce)').matches?0:t))
+function show(s){timers.forEach(clearTimeout);timers=[];modal.close();main.innerHTML=`<div class=enter>${s}</div>`;scrollTo(0,0)}
+function pop(s){modal.innerHTML=`<button class=chip style="float:right" aria-label="Close" onclick="modal.close()">×</button>${s}`;modal.showModal()}
+function reset(){goal=bio=nameText=url=cat=cost=who=input=kind='';home()}
+const categories=['Study abroad','Conferences','Music','Startups','Research','Art & film','Community'],dreams=['Study marine biology in Portugal','Present my research in Berlin','Record my first EP','Build a solar-powered prototype','Study coral reefs','Shoot a short film','Start a neighborhood garden']
+const detect=s=>['abroad|school|study|tuition|semester','conference|summit|symposium','music|record|album|beat|song|studio|\\bep\\b','startup|business|company|prototype','research|laboratory','art|film|photo|design|animation','community|garden|local'].findIndex(r=>new RegExp(r,'i').test(s))
+const wreath=`<svg width=18 height=40 viewBox="0 0 18 40"><path fill=none stroke="#26282a" d="M15 38Q-5 24 11 3"/>${Array.from({length:7},(_,i)=>`<g transform="translate(${4+Math.pow(i-3,2)*.82} ${4+i*5}) rotate(${42-i*15})"><ellipse rx=1.6 ry=4 transform="translate(-2) rotate(-35)"/><ellipse rx=1.5 ry=3.7 transform="translate(2) rotate(35)"/></g>`).join('')}</svg>`
+const cta='<button class=black onclick="topForm()">Find my funding &nbsp; ›</button>'
+function topForm(){scrollTo({top:0,behavior:'smooth'});$('#search').focus({preventScroll:true})}
+function home(){
+show(`<div class=hero><div class=arc>${[36,42,51,61,51,42,36].map((w,i)=>tile(i,w,`--r:${(i-3)*6}deg;--y:${[37,19,6,0,2,12,32][i]}px;--delay:-${i*.43}s`)).join('')}</div>
+<div class=seal>${wreath}<div><span>★★★★★</span><br>Free funding search</div>${wreath}</div>
+<h1>See who could fund<br>your dream right now.</h1><p class=lead>Grants, scholarships and fellowships that fit your plans, plus a draft for each one.</p>
+<form class=pill><span class=in>in</span><input id=search placeholder="LinkedIn link or your name" aria-label="LinkedIn link, name or dream" maxlength=500 value="${esc(input)}" required><button type=button class=soft id=clear aria-label=Clear hidden>×</button><button class=black id=go>Search <span class=chev>›</span></button></form>
+<div id=suggest aria-live=polite></div><div class="row or">or</div>
+<button class=pill id=upload onclick="$('#file').click()"><svg width=23 height=25 viewBox="0 0 24 24" fill=none stroke="#a43a20" stroke-width=1.5><path d="M5 13V4q0-2 2-2h6l6 6v5M13 2v6h6"/><text x=3 y=21 font-size=9 stroke-width=".5" fill="#a43a20">PDF</text></svg><strong>Upload your resume</strong><span class=tag>PDF</span><span class=soft style="margin-left:auto">Choose PDF <span class=chev>›</span></span></button>
+<div class=alt>Prefer to type? &nbsp; <button class=under onclick="manual()">Describe your dream</button></div><div class=checks><span>100% free</span><span>No signup</span><span>Takes 2 min</span></div>
+<p><small>Interactive demo · Sample profiles and awards · <button class=under onclick="example(0)">View demo</button></small></p></div>${lower()}`)
+let f=$('#search'),s=$('#suggest'),clear=$('#clear')
+f.oninput=()=>{input=f.value;s.innerHTML='';clear.hidden=!input;$('#go').disabled=false;$('#go').innerHTML='Search ›';timers.forEach(clearTimeout);$('#upload').disabled=false}
+clear.hidden=!input;clear.onclick=()=>{f.value='';f.oninput();f.focus()}
+$('form').onsubmit=e=>{e.preventDefault();let v=f.value.trim();if(!v){f.value='';f.reportValidity();return}
+let link=/^(https?:\/\/)?([a-z]+\.)?linkedin\.com\/in\/[\w%-]+\/?([?#].*)?$/i.test(v)
+$('#go').textContent=link?'Starting…':'Finding…';$('#go').disabled=$('#upload').disabled=true;clear.hidden=true
+later(()=>{f.oninput();if(link){url=v;nameText=v.split('/in/')[1].split(/[?#/]/)[0].replace(/[-_]+/g,' ').replace(/\b\w/g,x=>x.toUpperCase());return questions()}
+if(/:\/\/|linkedin\.|www\./i.test(v))return failure('Check your LinkedIn link','Use a public profile link in the format linkedin.com/in/your-name.')
+let d=detect(v)>=0||v.split(' ').length>4
+s.innerHTML=`<div class=box><div class="bar slim">${d?'Choose your dream':'Confirm your name · Demo profile'}<button onclick="hint()">Not listed?</button></div>${(d?[v]:[v,'Use this as my dream']).map((t,i)=>`<button class="row line" onclick="pick(${d||i===1})"><span class=chip>${i?'✦':esc(v[0].toUpperCase())}</span><div class=wrap><b>${esc(t)}</b><br><small>${d||i?'Set funding preferences':'Add your own background next'}</small></div>›</button>`).join('')}</div>`;s.scrollIntoView({block:'nearest',behavior:'smooth'})},520)}
+let up=$('#upload');up.ondragover=e=>{e.preventDefault();up.classList.add('drop')};up.ondragleave=()=>up.classList.remove('drop');up.ondrop=e=>{e.preventDefault();upload(e.dataTransfer.files[0])}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}));all('section').forEach(x=>{x.classList.add('fade');io.observe(x)})
 }
-function landing(){
- show(`<h1>What if someone<br>paid for <i>your dreams?</i></h1>
- <p>Discover grants, scholarships and fellowships<br>for the things you’ve always wanted to do.</p>
- <form class="card"><textarea required maxlength="500" aria-label="Describe your dream" placeholder="I want to study marine biology in Portugal…"></textarea>
- <div class="row"><small>✦ &nbsp; No signup needed</small><button class="cta">Find funding &nbsp; →</button></div></form>
- <div class="chips">${examples.map(e=>'<button>'+e+'</button>').join('')}</div>
- <small>Demo mode · Fictional awards · Everything stays in this tab</small>`)
- const field=$('textarea')
- field.value=dream
- document.querySelectorAll('.chips button').forEach((b,i)=>b.onclick=()=>{field.value=prompts[i];field.focus()})
- $('form').onsubmit=e=>{
- e.preventDefault()
- dream=field.value.trim()
- if(!dream){field.value='';field.reportValidity();return}
- kind=/conference|summit|symposium/i.test(dream)?1:/study|semester|university|abroad|school/i.test(dream)?0:2
- profile()
- }
-}
-function profile(){
- show(`<h2>Tell us a little <i>about you.</i></h2>
- <p id="goal"></p><form class="card">
- <label>What fits your dream best?</label><select aria-label="Dream category">${examples.map(e=>'<option>'+e+'</option>').join('')}</select>
- <label style="margin-top:22px" for="profile">Profile or résumé <small>· Optional</small></label>
- <textarea id="profile" placeholder="Paste résumé text or your LinkedIn About section…"></textarea>
- <input hidden type="file" accept=".txt"><button type="button" class="file">↑ Import .txt résumé</button>
- <p><small>Use sample text only. The demo checks for study or research keywords locally. A LinkedIn link alone won’t import a profile.</small></p>
- <div class="row"><button type="button" id="back">← Back</button><button class="cta">See matches →</button></div></form>`)
- $('#goal').textContent=dream
- $('select').selectedIndex=kind
- $('select').onchange=e=>kind=e.target.selectedIndex
- $('#profile').value=bio
- $('.file').onclick=()=>$('input').click()
- $('input').onchange=async e=>{
- const f=e.target.files[0]
- if(!f)return
- if(!/\.txt$/i.test(f.name)||f.size>500000)return alert('Choose a .txt file under 500 KB.')
- try{$('#profile').value=await f.text()}catch{alert('Paste the text instead.')}
- }
- $('#back').onclick=()=>{bio=$('#profile').value;landing()}
- $('form').onsubmit=e=>{e.preventDefault();bio=$('#profile').value;results()}
-}
-function results(){
- const [cost,name,amount,rule]=[['Tuition','Coastal Study Scholarship',3000,'Enrollment at a host university'],['Registration','Open Forum Fellowship',850,'An accepted conference presentation'],['Materials','Neighborhood Maker Grant',1500,'A local community partner']][kind]
- const student=/\b(student|undergraduate|graduate student)\b/i.test(bio)
- const research=/\bresearch(er)?\b/i.test(bio)
- const extra=research?'Research':student?'Student':'Explorer'
- const money=n=>'$'+n.toLocaleString('en-US')
- function award(title,expense,n,date,requirement,note){
- return `<details class="card"><summary>${title}<br><small>${expense} · up to ${money(n)} · Due ${date}, 2027</small></summary>
- <p>Example requirement — ${requirement}. <b>Unverified.</b></p><p>${note}</p><small>Fictional example · No official application link</small></details>`
- }
- show(`<small>DEMO · FICTIONAL AWARDS AND DEADLINES</small><h2 style="margin-top:15px">Funding for <i>your dream</i></h2><p id="goal"></p>
- <section class="card"><div class="row"><strong>${money(amount+600)}</strong><small>$0 awarded</small></div>
- <p>Potential coverage in USD if both awards allow combining funds. Stacking rules unknown.</p>
- ${cost} · ${money(amount)}<br>${kind===2?'Local transport':'Travel'} · $600
- </section>
- <small>Based on “${examples[kind]}” · Expand each award to check requirements</small>
- ${award(name,cost,amount,'Mar 10',rule,'Matches the selected expense category. Confirm eligibility and stacking before budgeting.')}
- ${award(extra+' Mobility Stipend',kind===2?'Local transport':'Travel',600,'Apr 8',research?'Active research appointment':student?'Current student status':'Proof of planned travel',(research||student?'Profile keyword detected — '+extra.toLowerCase()+'. This needs confirmation. ':'No profile evidence confirmed. ')+'Cannot combine with another transport award.')}
- ${award('Wayfinder Travel Grant','Transport alternative',450,'May 1','A travel itinerary','Cannot combine with the mobility stipend. Excluded from the total.')}
- <button id="edit">← Edit details</button><button class="cta" id="reset">New dream</button>`)
- $('#goal').textContent=dream
- $('#edit').onclick=profile
- $('#reset').onclick=reset
-}
-function reset(){dream=bio='';landing()}
-$('#home').onclick=reset
-$('#demo').onclick=()=>{dream=prompts[0];bio='Student';kind=0;results()}
-landing()
+function hint(){$('#suggest').innerHTML='<p>Paste a LinkedIn link, upload a resume, or describe your dream below.</p>';$('#search').focus()}
+function pick(d){if(d){goal=input.trim();cat=categories[detect(goal)]||''}else nameText=input.trim();questions()}
+function manual(){show(`<div class=step><div class=left><h2>What would you love to do?</h2><p>Tell us what you want to fund.</p><form><textarea id=goal required maxlength=500 placeholder="I want to study marine biology in Portugal…">${esc(goal)}</textarea><div class=chips>${[0,1,2,3].map(i=>`<button type=button class=chip onclick="$('#goal').value=dreams[${i}]">${categories[i]}</button>`).join('')}</div><button class=action>Next</button></form></div><button class=back onclick="home()">← Back</button></div>`);$('#goal').focus();$('form').onsubmit=e=>{e.preventDefault();goal=$('#goal').value.trim();if(goal){cat=categories[detect(goal)]||'';questions()}}}
+
+
+function lower(){
+let band=categories.map((x,i)=>`<span class=row>${tile(i,34)}${x}</span>`).join('')
+let faq=[['Is the search free?','Yes. You can try the full demo without a card or account.'],['What happens to my LinkedIn link?','The demo reads your name from the link. Add your background manually or upload a PDF to personalize the results.'],['Can I search without LinkedIn?','Yes. Enter a name, describe your dream, or drop in a PDF or TXT resume.'],['Where does my resume go?','Text is extracted in this tab. The demo does not send your resume to a server.'],['What if my file is a scan?','Use a text-based PDF or paste your experience into the background field.'],['How do you choose matches?','Your goal and category set the main award. Your background and preferred expense help rank the other examples.'],['Are the awards open now?','These are fictional examples. The dates and amounts demonstrate how results will look.'],['Can I combine awards?','Check the rules of each program. The demo excludes overlapping travel awards from the estimate.'],['Will anything be sent?','No. You can review, edit and copy each draft yourself.'],['Can I change my answers?','Use Edit details on the results screen to update your search.'],['Does this guarantee funding?','No. A match is a place to start. Only an award provider can confirm eligibility and funding.']]
+return `<section><h2>One dream. More than one way to fund it.</h2><div class=three>${['7 areas of interest','6 sample matches','1 draft per pick'].map(x=>`<div class=center><h2>${x.split(' ')[0]}</h2>${x.slice(2)}</div>`).join('')}</div><div class=band><div class=ticker><div>${band}</div><div aria-hidden=true>${band}</div></div></div></section>
+<section><h2>Tired of searching<br>and finding dead ends?</h2><p>Start with what you want to do. See what each award could cover.</p><div class=two><div class=box><div class=slim>Searching on your own</div>${['Tuition scholarship|Wrong major','Travel bursary|Closed','Overseas fellowship|Staff only','Student grant|Check location','Research award|Invite only'].map(x=>`<div class="bar pad">${x.split('|')[0]}<small>${x.split('|')[1]}</small></div>`).join('')}</div><div class=box><div class=slim>With FundMyDreams · Example</div><div class=pad>${tile(3)}<h3>Coastal Study Scholarship</h3>Up to $3,000 toward tuition<p>Your semester in Portugal fits the study abroad category. Check whether your host university qualifies.</p><button class=black onclick="example(0)">See this example ›</button></div></div></div><h3>How does it compare?</h3><div class=three>${['Grant directories|Browse listings and check each requirement yourself.','General chat tools|Bring your own shortlist and ask for help with a draft.','FundMyDreams|See costs, requirements and a personal draft together.'].map(x=>`<div class="box pad"><b>${x.split('|')[0]}</b><p>${x.split('|')[1]}</p></div>`).join('')}</div>${cta}</section>
+<section><h2>How FundMyDreams works</h2><div class=two>${[['Tell us your dream','I want to spend a semester in Portugal.','What do you need help paying for?'],['Choose your priorities','Mostly tuition and my flight.','Let’s look at scholarships and travel grants.'],['Review the shortlist','Can I use both?','Check the rules for combining awards before you budget.'],['Make the first move','What should I ask?','Here’s a draft you can edit and copy.']].map(([t,q,a],i)=>`<div class="box pad"><h3>${i+1}. ${t}</h3><div class="bubble me">${q}</div><div class=bubble>${a}</div></div>`).join('')}</div>${cta}</section>
+<section><h2>Write like yourself.</h2><div class=checks style="margin:22px"><button class=chip onclick="compare(false)">Generic draft</button><button class=chip aria-pressed=true onclick="compare(true)">FundMyDreams</button></div><div class="box pad mail" id=compare style="max-width:530px;margin:auto">${sample}</div></section>
+<section><h2>Dreams worth funding</h2><p>Explore a sample search.</p><div class=three>${dreams.map((d,i)=>`<button class="box pad examples" onclick="example(${i})">${tile(i)}<h3>${d}</h3><small>See sample matches ↗</small></button>`).join('')}</div></section>
+<section class=faq id=faq><h2 style="margin-bottom:28px">Questions, answered.</h2>${faq.map(([q,a],i)=>`<details name=faq ${i?'':'open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}</section><div class=end><section><h2>Find funding for your dream.</h2><p>Start with a name, a resume or an idea.</p>${cta}</section><footer class=bar><button class=brand onclick="topForm()">✺ FundMyDreams</button><button onclick="manual()">Get started</button><button onclick="$('#faq').scrollIntoView()">FAQ</button><button onclick="privacy()">Privacy</button></footer></div>`}
+const sample='Hi Coastal Study team,\n\nI’m planning a marine biology semester in Portugal. My home university will bill me for the tuition. Would that still qualify for your scholarship?\n\nThanks,\nAlex'
+function compare(b){$('#compare').textContent=b?sample:'Dear Committee,\n\nI am writing to express my strong interest in this prestigious award. Please provide additional information about eligibility.\n\nSincerely,\nAlex';all('#compare').forEach(x=>[...x.previousElementSibling.children].forEach((el,i)=>el.setAttribute('aria-pressed',i===Number(b))))}
+function privacy(){pop('<h3>Privacy</h3><p>Answers and resume text stay in memory in this tab. Start a new dream or reload to clear them. Fonts may load from Google Fonts.</p>')}
+function example(i){goal=dreams[i];cat=categories[i];who='Student';cost='';input=url=bio='';nameText='Alex';build()}
+function initials(){return esc((nameText||'My Dream').split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase())}
+function ring(value,label=''){return `<div class=ring role=progressbar aria-label=Progress aria-valuenow="${value}"><svg viewBox="0 0 108 108" fill=none stroke-width=2.5><circle cx=54 cy=54 r=52 stroke="#0001"/><circle cx=54 cy=54 r=52 pathLength=100 stroke="#161616" stroke-linecap=round stroke-dasharray=100 stroke-dashoffset="${100-value}"/></svg><div class=avatar>${initials()}</div>${label?`<div class=timer>${label}</div>`:''}</div>`}
+function failure(t,s){show(`<div class=step style="padding-top:75px"><h2>${t}</h2><br>${ring(5,'Try another way')}<p>${s}</p><div class=box><button class=line onclick="$('#file').click()">Upload another resume ›</button><button class=line onclick="questions()">Enter your background manually ›</button></div><button class=back onclick="home()">Use a different link</button></div>`)}
+$('#file').onchange=e=>{let f=e.target.files[0];e.target.value='';upload(f)}
+async function upload(f){if(!f)return
+if(f.size>8000000||!/\.(pdf|txt)$/i.test(f.name))return failure('Check your file','Choose a PDF or TXT file up to 8 MB.')
+show(`<div class=step id=reading>${ring(25)}Reading your resume…</div>`);let view=$('#reading')
+try{let data=''
+if(/pdf$/i.test(f.name)){let lib=await import('./pdf.min.mjs');lib.GlobalWorkerOptions.workerSrc='./pdf.worker.min.mjs'
+let doc=await lib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise
+for(let i=1;i<=Math.min(doc.numPages,10);i++)data+=(await (await doc.getPage(i)).getTextContent()).items.map(x=>x.str).join(' ')+'\n'
+await doc.destroy()}else data=await f.text()
+if(!view.isConnected)return
+if(data.trim().length<5)throw Error()
+bio=data.trim().slice(0,25000);kind=f.name;questions()
+}catch{if(view.isConnected)failure('We couldn’t read your resume','Try an unlocked PDF with selectable text, a TXT file or paste your background.')}}
+const costs=['Tuition','Travel','Equipment','Living costs','Any'],roles=['Student','Researcher','Creator','Founder','Other']
+function questions(){
+let lists=[categories,costs,roles],values=[cat,cost,who]
+show(`<div class=step>${ring(20)}<b class=wrap>${esc(nameText||kind||goal||'Your dream')}</b><div class=muted style="margin-top:5px"><i class=pulse></i>${url?'Name from link · Add background below':kind?'Resume text loaded':'Preparing your funding search'}</div><div class=left><h2>First, three quick questions</h2><p>They shape your search. Skip any you like.</p><div class=box>${lists.map((a,i)=>`<div class=part><b>${['What do you want to fund?','Which cost matters most?','Which describes you best?'][i]}</b><div class=chips>${a.map(x=>`<button class=chip aria-pressed="${values[i]===x}">${x}</button>`).join('')}</div></div>`).join('')}</div>
+<button class=action id=next>Next</button><details style="margin-top:20px" ${url?'open':''}><summary>${url?'LinkedIn import unavailable · Add your details':'Edit dream, name or background'}</summary><input id=plan maxlength=500 placeholder="What are you planning?" value="${esc(goal)}"><input id=nm maxlength=100 placeholder="Name" value="${esc(nameText)}"><textarea id=about placeholder="Paste your resume or LinkedIn About section">${esc(bio)}</textarea></details></div><button class=back onclick="home()">← Back</button></div>`)
+all('.chips').forEach((group,i)=>group.onclick=e=>{let b=e.target;if(b.tagName!=='BUTTON')return;values[i]=values[i]===b.textContent?'':b.textContent;[...group.children].forEach(x=>x.setAttribute('aria-pressed',x.textContent===values[i]));$('.ring circle+circle').style.strokeDashoffset=80-values.filter(Boolean).length*12})
+$('#next').onclick=()=>{[cat,cost,who]=values;goal=$('#plan').value.trim();nameText=$('#nm').value.trim();bio=$('#about').value.trim();if(!cat)cat=categories[detect(goal+' '+bio)]||({Founder:'Startups',Researcher:'Research',Creator:'Art & film',Student:'Study abroad'}[who]||'Community');progress()}}
+function progress(){
+show(`<div class=step style="padding-top:55px"><h2>Finding funding for your dream</h2><br>${ring(10,'0:00 · a few seconds')}<h3 class=wrap>${esc(nameText||cat)}</h3><div class="muted wrap">${esc((goal||cat).slice(0,90))}</div><button class=back onclick="profile()">Read more ›</button><div class=box style="margin-top:24px">${['What stands out','Finding awards','Your first email'].map((x,i)=>`<button class="row line" onclick="profile()" style="opacity:${i?.42:1}">${tile([1,3,4][i])}<div><b>${x}</b><br><small>${[cat,'Checking sample programs','Drafted once you have matches'][i]}</small></div><span class="${i?'':'spin'}"></span>›</button>`).join('')}</div><button class=back onclick="build()">Skip to matches ›</button></div>`)
+;[0,1,2].forEach(i=>later(()=>{let a=all('.line');$('.ring').setAttribute('aria-valuenow',(i+1)*30+10);a[i].lastElementChild.className='done';a[i].lastElementChild.textContent='✓';if(a[i+1]){a[i+1].style.opacity=1;a[i+1].lastElementChild.className='spin'}$('.timer').textContent='0:0'+(i+1)+' · a few seconds';$('.ring circle+circle').style.strokeDashoffset=60-i*30},1000*(i+1)));later(build,3450)}
+function profile(){pop(`<h3>Your search</h3><p class=wrap>${esc([nameText,goal,cat,cost,who,kind].filter(Boolean).join(' · '))}</p><p>${url?'Only the name was read from your link. ':''}Demo matches use your answers and keywords in your background.</p><button class=black onclick="questions()">Edit details</button>`)}
+
+
+function build(){
+let i=Math.max(0,categories.indexOf(cat)),role=who||(/research/i.test(bio)?'Researcher':/student/i.test(bio)?'Student':'Explorer')
+awards=[[[ 'Coastal Study Scholarship',3000,'Tuition','A host university acceptance letter'],['Open Forum Fellowship',850,'Registration','An accepted presentation'],['First Take Fund',2200,'Studio time','Two original demos'],['Launch Lab Grant',4000,'Prototyping','A prototype budget'],['Field Notes Fellowship',3500,'Fieldwork','A research proposal'],['Frame One Fund',1800,'Production','A portfolio'],['Neighborhood Maker Grant',1500,'Materials','A community partner']][i],[role+' Mobility Stipend',600,'Travel','A travel plan and proof of '+role.toLowerCase()+' status'],['Wayfinder Travel Grant',450,'Travel','An itinerary and cost estimate'],['Toolbox Fund',900,'Equipment','A quote for each item'],['Open Path Bursary',1200,'Living costs','A monthly budget'],['Bright Start Scholarship',2000,'Tuition','Enrollment in a qualifying course']].map(([title,n,type,rule],j)=>({title,n,type,rule,j,date:['March 10','April 8','May 1','May 12','June 3','June 15'][j]})).sort((a,b)=>Number(b.type===cost)-Number(a.type===cost))
+chosen=new Set(awards.filter(a=>a.j!==2).map(a=>a.j));current=awards[0].j;edits={}
+show(`<div class=results><div class=row><div class=stack>${awards.slice(0,5).map((a,i)=>tile(a.j,45,'rotate:'+(i-2)*9+'deg')).join('')}</div><h1 class=wrap>${nameText?esc(nameText.split(' ')[0])+', ':''}6 ways to fund your dream</h1></div><div class=bar style="margin:12px 0"><span class=muted>Choose the awards you want a draft for. All awards, amounts and deadlines are fictional.</span><button onclick="profile()">${initials()} &nbsp; Edit details ›</button></div><div class=grid><div class=box><div class="bar slim"><span id=count></span><button class=under id=every></button></div>${awards.map((a,i)=>`<article class="option reveal" style="animation-delay:${i*.065}s">${tile(a.j)}<div><button class=claim onclick="toggle(${a.j})"></button><button style="text-align:left" onclick="preview(${a.j})"><b>${a.title}</b></button> <span class=tag>${a.type}</span><div class=muted>Up to ${money(a.n)} · Due ${a.date}, 2027</div><p>${a.j===0?cat+' is the focus of this award.':a.type===cost?'This covers your top expense.':'Consider this if you need help with '+a.type.toLowerCase()+'.'} <button class=under onclick="expand(this)">Details ⌄</button></p><div hidden class=more><small>Check eligibility</small><p>${a.rule} required. ${[1,2].includes(a.j)?'The two travel awards cannot be combined.':''}</p><button class=chip onclick="preview(${a.j});$('#draft').scrollIntoView({block:'center',behavior:'smooth'})">Preview email ›</button></div></div></article>`).join('')}<div class=pad id=total></div></div><aside class=box id=draft></aside></div><div class=bar><button onclick="questions()">← Edit details</button><button class=black onclick="reset()">New dream</button><button onclick="privacy()">Privacy</button></div></div>`)
+$('#every').onclick=()=>{if(chosen.size===6)chosen.clear();else awards.forEach(a=>chosen.add(a.j));sync()};sync()}
+function expand(b){let el=b.parentElement.nextElementSibling;el.hidden=!el.hidden;b.textContent=el.hidden?'Details ⌄':'Less ⌃';if(!el.hidden)el.classList.add('enter')}
+function toggle(j){if(chosen.has(j))chosen.delete(j);else{chosen.add(j);current=j}sync()}
+function sync(){
+let n=chosen.size,sum=0
+all('.option').forEach((el,i)=>{let a=awards[i],on=chosen.has(a.j),b=el.querySelector('.claim');el.classList.toggle('selected',on);b.classList.toggle('gold',a.type===cost);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Saved':'Save';if(on&&!(a.j===2&&chosen.has(1)))sum+=a.n})
+$('#count').textContent=n+' of 6 saved';$('#every').textContent=n===6?'Clear all':'Save all 6';$('#total').innerHTML=`<h3>${money(sum)} potential coverage · $0 awarded</h3><small>Example maximum only. Check eligibility and stacking rules. ${chosen.has(1)&&chosen.has(2)?'Lower travel award excluded.':''}</small>`
+preview(chosen.has(current)?current:[...chosen][0])}
+const award=j=>awards.find(a=>a.j===j)
+function draft(j){let a=award(j);return edits[j]??`Hi ${a.title} team,\n\n${who&&who!=='Other'?'I’m a '+who.toLowerCase()+' and I’m':'I’m'} looking for help with ${a.type.toLowerCase()} for my ${cat.toLowerCase()} plans.${goal?'\n\nMy goal is to '+goal.replace(/^I (want|plan|hope) to /i,'').replace(/^./,x=>x.toLowerCase()).replace(/[.!?]+$/,'')+'.':''}\n\nI saw that your program offers up to ${money(a.n)}. Would you need the following with the initial application, or could I send it later?\n\n${a.rule}\n\nThanks,\n${nameText||'[Your name]'}`}
+function preview(j){
+let box=$('#draft'),a=award(j);current=j
+if(!a){box.innerHTML='<div class=pad>Save a match to start your draft.</div>';return}
+box.innerHTML=`<div class=slim>💌 &nbsp; Sample email · Written for you</div><div class="row pad">${tile(j,26)} To the ${a.title} team</div><div class=pad>Subject &nbsp; <b>${cat} funding question</b></div><div class=pad><div class="mail clip">${'<div class=skeleton></div>'.repeat(6)}</div><button class=back onclick="review(${j})">Read full email ›</button></div><div class="center pad"><small>Review a draft for each award you save.</small><button class=action onclick="review(${chosen.has(j)?j:[...chosen][0]})" ${chosen.size?'':'disabled'}>Review ${chosen.size} draft${chosen.size===1?'':'s'}</button><small>Nothing is sent automatically</small></div>`
+let m=$('.mail');later(()=>{m.textContent=draft(j);m.classList.add('enter')},580)}
+function review(j){let ids=[...chosen],k=ids.indexOf(j)
+pop(`<h3>${award(j).title}</h3><small>Sample draft · Edit before copying</small><textarea rows=12 aria-label="Email draft">${esc(draft(j))}</textarea><div class=bar><button class=chip id=copy>Copy email</button>${k>=0&&ids.length>1?`<button class=black onclick="review(${ids[(k+1)%ids.length]})">Next draft ›</button>`:''}</div>`)
+let t=$('dialog textarea');t.oninput=()=>{edits[j]=t.value;if(current===j)$('.mail').textContent=t.value};$('#copy').onclick=async e=>{let b=e.target;try{await navigator.clipboard.writeText(t.value);b.textContent='Copied ✓'}catch{t.select();b.textContent='Selected · Copy manually'}}}
+home()
 </script></html>
