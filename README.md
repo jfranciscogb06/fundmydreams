@@ -7,11 +7,13 @@ PDF and TXT files up to 8 MB are read in this tab, up to 20 PDF pages and 25,000
 
  Background text and interests rank example ideas locally using keyword rules. The default directory and templates run locally. LinkedIn profile lookup is not connected.
 
-Results show one category-filtered list from 52 unverified program leads. Sponsor links sometimes point to a general homepage. Check terms and current availability directly. No award amounts or dates are assumed. The budget is optional. Claim programs to add them to the review queue. Read full email opens the preview. Use Write to review and edit, or open Details for an application and deadline. Save draft stores the dream and edits locally. Old simulated award selections are ignored when reopening earlier plans.
+The college directory has 33 unverified leads across study abroad, conferences, tuition and living costs, student projects, research, internships, equipment and graduate school. Choose a category and optionally enter a campus. Virginia Tech or VT adds one campus resource per category, including guidance pages. Other schools use the 25 general leads filtered by category. Degree stage and costs affect ordering. Check sponsor pages for terms and dates. No award or eligibility is implied.
+
+Click the email preview to edit the message and subject inline. Claim programs for the existing review queue. Save draft stores edits in local browser storage. Saved dreams from retired categories reopen for a new category choice. Their old records remain in storage.
 
 Save dream stores preferences, goal, budget, bookmarked programs, edits and reminders in localStorage for this browser origin. Text entered into drafts may be personal. Delete saved plans from Saved dreams. Save changes explicitly. Adding or removing a deadline also saves the plan. For notifications, enter a sponsor-confirmed date, download Calendar and import the ICS file. It requests a one-week warning. Calendar settings determine delivery. Imported events must be managed separately. No background service or email delivery.
 
-Run `node smoke.cjs` to exercise the inline script against a mock DOM. Browser layout, PDF parsing and calendar client behavior need separate testing.
+Run `node ai-student.test.mjs` for offline AI checks with mocked responses. Run `node smoke.cjs` to exercise the inline script against a mock DOM. Browser layout, PDF parsing and calendar client behavior need separate testing.
 
 PDF.js files are distributed under the license in `LICENSE.pdfjs`.
 
@@ -19,7 +21,7 @@ PDF.js files are distributed under the license in `LICENSE.pdfjs`.
 
 Set OPENAI_API_KEY in the server environment, then launch Node. On macOS or Linux with bash, use `read -rs OPENAI_API_KEY`, enter the key at the hidden prompt, then `export OPENAI_API_KEY` and `node server.mjs`. Do not commit credentials. OPENAI_MODEL defaults to gpt-5-mini. Use a Responses model with web search and structured output support. Keep the server on loopback. Hosted deployments require owner-only access and a secret binding. The in-memory throttle is per instance, not a spending cap.
 
-Search live with AI requests sponsor pages. The server keeps returned HTTPS links present in tool sources and filters past or invalid dates. Search results and eligibility remain unverified. Write with AI returns a proposed subject and body for approval. Both actions send the visible goal, role, expense, category and optional note to OpenAI. Drafting adds the program title and matching summary. No automatic email, Gmail authorization or raw résumé upload.
+Search live with AI requests sponsor pages for college funding. The optional campus is included in both AI actions. The server keeps returned HTTPS links present in tool sources and filters past or invalid dates. Search results and eligibility remain unverified. Write with AI returns a proposed subject and body for approval. Both actions send the visible goal, role, expense, category and optional note to OpenAI. Drafting adds the program title and matching summary. No automatic email, Gmail authorization or raw résumé upload.
 
 Run `node ai.test.mjs` for offline tests with mock API responses.
 
