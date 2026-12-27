@@ -68,6 +68,19 @@ footer a{display:block;color:#546070;margin-top:8px}
 .float:nth-of-type(3n){scale:.72;filter:blur(2px);color:#159074}
 .float:nth-of-type(3n+1){scale:.87;color:#d66c36}
 @media(max-width:650px){#start{min-height:100svh}#start h1{font-size:clamp(37px,10vw,56px)}#start .logo{margin-bottom:56px}#start form{padding:20px 12px}.actions button{font-size:14px}.benefits{gap:4px}.benefits span{font-size:11px;padding:4px 6px}}
+
+.sky form.wizard{max-width:440px;background:linear-gradient(#d8e6ff,#c4dafe);text-align:center;box-shadow:inset 0 1px white,0 9px 22px #3779ce22}
+.wizard .question{font:400 25px/30px 'Libertinus Serif',Georgia,serif;letter-spacing:-.025em;margin-bottom:18px;outline:none}
+.wizard progress{display:block;width:100%;height:5px;accent-color:#527dca;margin:10px auto 20px}
+.wizard .option{display:block;width:100%;min-height:52px;margin:10px 0;background:linear-gradient(white,#f6f9ff);font:600 16px Geist,Arial,sans-serif;box-shadow:0 0 0 1px #abcafb,0 3px 4px #5176a52e}
+.wizard .option[aria-pressed=true]{color:#23477d;outline:2px solid #6187c4}
+.wizard .option:active{transform:scale(.97)}
+.wizard .nav{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.wizard .nav button{background:none;box-shadow:none;border:0;padding:4px}
+.wizard .note{background:#ffffffbf;border-radius:14px;text-align:left;padding:17px;margin:16px auto;line-height:1.55}
+.wizard .pane{animation:appear .24s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}}
+@media(prefers-reduced-motion:reduce){.wizard .pane{animation:none}}
 </style>
 <body><main id="root"></main>
 <script>
@@ -106,7 +119,7 @@ function grid(items){
 function hero(){
  return `<form id="hero"><div class="question">How would you like to start?</div>
  <div class="actions"><button type="button" onclick="openProfile()">LinkedIn profile</button><button type="button" onclick="this.form.querySelector('input').click()">Résumé PDF</button></div>
- <input hidden type="file" accept=".pdf" onchange="if(this.files[0]?.name.toLowerCase().endsWith('.pdf'))choose('hero')"></form>
+ <input hidden type="file" accept=".pdf" onchange="if(this.files[0]?.name.toLowerCase().endsWith('.pdf'))choose('hero');else if(this.files.length)alert('Please choose a PDF.')"></form>
  <div class="benefits"><span>Remote only</span><span>Free demo</span><span>No signup</span></div>
  <button class="link" style="margin-top:14px" onclick="choose('hero')">Try a sample profile</button>`
 }
@@ -126,19 +139,78 @@ return `<form id="${id}">
 }
 function bind(id){
  const form=$('#'+id), file=form.querySelector('[type=file]')
- form.onsubmit=e=>{e.preventDefault();choose(id)}
+ form.onsubmit=e=>{e.preventDefault();if(!form.querySelector('input').value.trim()){form.querySelector('input').value='';form.reportValidity();return}choose(id)}
  form.querySelector('.file').onclick=()=>file.click()
- file.onchange=()=>{if(file.files[0]?.name.toLowerCase().endsWith('.pdf'))choose(id)}
+ file.onchange=()=>{if(file.files[0]?.name.toLowerCase().endsWith('.pdf'))choose(id);else if(file.files.length)alert('Please choose a PDF.')}
 }
+const steps=[
+ ['What kind of work do you do?',roles],
+ ['How much experience do you have?',['0–2 years','3–5 years','6+ years']],
+ ['Which hours work for you?',['Americas','Europe','Asia Pacific','Flexible']],
+ ['What are you looking for?',['Full-time','Contract','Either']]
+]
+const state={}
 function choose(id){
- const form=$('#'+id)
- form.innerHTML='<b>Which kind of role?</b><p>Choose a fictional opening. Profile details are ignored.</p>'+roles.map((role,i)=>'<button type="button" class="wide" onclick="matchRole(\''+id+'\','+i+')">'+role+' →</button>').join('<br><br>')
- form.querySelector('button').focus()
+ state[id]={answers:[],step:0}
+ render(id)
 }
-function matchRole(id,i){
- $('#'+id).innerHTML='<small>Sample match · Remote</small><h3>'+roles[i]+' at '+teams[i]+'</h3><p>'+['Build a more reliable sync engine.','Improve the first-run editor experience.','Coordinate a distributed support team.'][i]+'</p><button type="button" onclick="choose(\''+id+'\')">← Change role</button> <button type="button" onclick="resetForm(\''+id+'\')">Restart</button>'
+function render(id){
+ const form=$('#'+id), model=state[id], {answers,step}=model
+ form.onsubmit=e=>e.preventDefault()
+ form.classList.add('wizard')
+ const button=(label,action,selected=false)=>'<button type="button" class="option" aria-pressed="'+selected+'" data-act="'+action+'">'+label+'</button>'
+ const heading=title=>'<div class="question" tabindex="-1">'+title+'</div>'
+ const summary=answers.map((answer,i)=>steps[i][1][answer])
+ const nav='<div class="nav"><button type="button" data-act="back">← Back</button><small>Design study · Fictional data</small></div>'
+ let html=''
+ if(step<steps.length){
+  const [title,options]=steps[step]
+  html='<small>Question '+(step+1)+' of '+steps.length+'</small><progress max="4" value="'+(step+1)+'"></progress>'+heading(title)+options.map((v,i)=>button(v,i,answers[step]===i)).join('')
+ }else if(step===4){
+  html=heading('Does this look right?')+summary.map((v,i)=>button(v+' &nbsp; · &nbsp; Edit','edit'+i)).join('')+button('Show my sample matches →','next')
+ }else{
+  const [role,level,zone,job]=answers
+  const titles=['Software engineer','Product designer','Operations specialist']
+  const work=['improving offline sync','simplifying editor onboarding','coordinating distributed teams']
+  const names=['Maya','Leon','Jo']
+  const title=['Junior ','','Senior '][level]+titles[role]
+  const region=zone===3?'Flexible hours':summary[2]+' hours'
+  const contract=i=>job===2?['Full-time','Contract'][i]:summary[3]
+  if(step===5){
+   html=heading('Two sample matches')+'<small>'+region+' · '+summary[1]+'</small>'
+   for(let i=0;i<2;i++){
+    const team=teams[(role+i)%3]
+    html+=button('<strong>'+team+'</strong><br>'+title+'<br><small>Remote · '+contract(i)+' · View role →</small>','open'+i)
+   }
+  }else{
+   const i=model.pick, n=(role+i)%3
+   html=heading(teams[n])+'<strong>'+title+'</strong><br><small>'+contract(i)+' · '+region+'</small>'
+   if(step===6){
+    html+='<div class="note">Work with '+names[n]+', the founder, on '+work[role]+'. The example role fits your chosen experience range and working hours.</div>'+button('Preview introduction →','next')
+   }else{
+    html+='<div class="note">Hi '+names[n]+',<br><br>I’m interested in the '+title.toLowerCase()+' opening at '+teams[n]+'. I’d love to share how I would approach '+work[role]+'. Would a short walkthrough be useful?</div><small>Preview only · Nothing sent</small>'+button('Back to matches','matches')
+   }
+  }
+  html+=button('Start over','reset')
+ }
+ form.innerHTML='<div class="pane">'+html+nav+'</div>'
+ form.querySelectorAll('[data-act]').forEach(el=>el.onclick=()=>move(id,el.dataset.act))
+ form.querySelector('.question').focus({preventScroll:true})
+ if(form.getBoundingClientRect().bottom>innerHeight || form.getBoundingClientRect().top<0)form.scrollIntoView({block:'center'})
+}
+function move(id,act){
+ const m=state[id]
+ if(act==='reset'||(act==='back'&&!m.edit&&m.step===0))return resetForm(id)
+ if(act==='back'){m.step=m.edit?4:m.step-1;m.edit=false}
+ else if(act.startsWith('edit')){m.edit=true;m.step=Number(act.slice(4))}
+ else if(act.startsWith('open')){m.pick=Number(act.slice(4));m.step=6}
+ else if(act==='matches')m.step=5
+ else if(act==='next')m.step++
+ else{m.answers[m.step]=Number(act);m.step=m.edit?4:m.step+1;m.edit=false}
+ render(id)
 }
 function resetForm(id){
+ delete state[id]
  if(id==='hero'){$('#hero').parentElement.innerHTML=hero();return}
  $('#'+id).parentElement.innerHTML=entry(id)
  bind(id)
@@ -160,7 +232,7 @@ ${grid([['3 roles','Explore different backgrounds.'],['1 introduction','See a sp
 <h3>Three ways to approach a search</h3>
 ${grid([['Job boards','Browse listings and apply through a portal.'],['Chat assistants','Bring a posting and draft a message together.'],['Direct outreach','Pair a relevant opening with a personal note to the team.']])}</section></div>
 <section id="how"><h2>From profile to first reply.</h2>
-${grid([['01 · Profile','Start with a link, a name or a résumé.'],['02 · Search','Select your area of work.'],['03 · Introduction','Connect past experience to a current problem.'],['04 · Follow-up','Review the note and decide whether to reach out.']])}
+${grid([['01 · Profile','Start with a link, a name or a résumé.'],['02 · Search','Choose a role, experience, hours and contract type.'],['03 · Introduction','Connect past experience to a current problem.'],['04 · Follow-up','Review the note and decide whether to reach out.']])}
 <a href="#start">Try the walkthrough ↑</a></section>
 <div class="band"><section id="writing"><h2>Write like a person.</h2>${switcher(2)}</section></div>
 <section id="wall"><h2>Inside the inbox.</h2><small>Fictional replies · No customer testimonials</small>
