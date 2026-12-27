@@ -1,134 +1,145 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FundMyDreams · Funding explorer</title>
+<title>Remote jobs · Design study</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Libertinus+Serif:ital@0;1&display=swap');
 *{box-sizing:border-box}
-body{margin:0;color:#183f35;font:16px/1.5 system-ui;background:linear-gradient(#dfeee4,#fcf8e9 73%) fixed;min-height:100svh}
-button,input,textarea{font:inherit;color:inherit}
+body{margin:0;color:#171c28;font:16px/1.55 Geist,Arial,sans-serif;text-align:center}
+a{color:inherit;text-underline-offset:4px}
+button,input{font:inherit;color:inherit}
 button,summary{cursor:pointer}
-button{border:none;background:none;padding:9px 14px;font-weight:550;border-radius:28px;font-size:14px}
-button:hover,summary:hover{background:#e5efdf}
-header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-header{padding:24px 5%}
-#home{font:bold 23px Georgia;padding:0;letter-spacing:-1px}
-#home span{color:#bb662e;font-size:29px;vertical-align:middle}
-main{width:min(630px,92%);margin:clamp(35px,8vh,120px) auto;text-align:center;padding-bottom:100px}
-h1,h2{font:normal clamp(40px,6vw,72px)/1 Georgia;letter-spacing:-.055em;margin:0 auto 20px}
-i{color:#397758}
-h2{font-size:clamp(35px,5vw,54px)}
-p{color:#466157;margin:12px auto 26px}
-.card{background:#fffef9fa;border:1px solid white;padding:22px;border-radius:25px;box-shadow:0 12px 35px #29482b15,0 1px 5px #35443318;text-align:left;margin:16px auto}
-textarea{width:100%;border:none;background:transparent;resize:vertical;font-size:18px;min-height:82px;padding:4px}
-.cta{background:#194e3f;color:white;padding:13px 22px;box-shadow:0 3px #10382f}
-.cta:hover{background:#2b6653}
-small{font-size:13px;color:#51665a}
-.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-bottom:20px}
-.chips button,select,.file{border:1px solid #becfbe;background:#fffdf4cb;padding:8px 13px;border-radius:22px;font:14px system-ui;color:inherit;cursor:pointer}
-.chips button:hover,.file:hover{background:white;border-color:#37624d}
-svg{position:fixed;bottom:0;left:0;width:100%;height:48vh;z-index:-1}
-summary{font-weight:600;padding:6px}
-details p{margin:12px 6px}
-strong{font:32px Georgia}
-label{display:block;margin-bottom:12px}
-select{max-width:100%}
-#profile{border:1px solid #d5ded4;border-radius:12px;padding:10px;font-size:16px}
-#goal{overflow-wrap:anywhere}
-@media(max-width:600px){header{padding:18px 4%}#home{font-size:19px}main{margin-top:5vh}h1{font-size:11vw}.card{padding:15px}.chips button{font-size:12px;padding:8px}svg{height:31vh}p{font-size:15px}.cta{padding:12px 16px}}
+button{border:1px solid #dfe3eb;background:white;padding:11px 18px;font-weight:500;border-radius:14px;box-shadow:0 3px 0 #1112,inset 0 -3px 5px #00000006;transition:.18s}
+button:hover{transform:translateY(-2px)}
+button:active{transform:translateY(1px)}
+button[aria-pressed=true],.dark{color:white;background:linear-gradient(#373d49,#12151b);border-color:#14161a;box-shadow:inset 0 1px #fff4,0 3px 5px #12162133}
+h1,h2,.logo{font:400 clamp(50px,6.6vw,92px)/.99 'Libertinus Serif',Georgia,serif;letter-spacing:-.052em;margin:18px auto;text-wrap:balance}
+h2{font-size:clamp(39px,5vw,68px);max-width:780px;margin-bottom:38px}
+p{color:#535e70;max-width:530px;margin:12px auto 28px;text-wrap:pretty}
+small{font-size:13px;color:#516073}
+.sky{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#a9d6ff,#e2f2ff 57%,white 98%);padding:24px 16px 86px}
+.sky:before,.sky:after{content:'';position:absolute;z-index:-2;width:65%;height:75%;top:10%;left:-24%;filter:blur(13px);background:radial-gradient(ellipse at 30% 54%,white 10%,transparent 34%),radial-gradient(ellipse at 50% 63%,#fff 7%,transparent 28%),radial-gradient(ellipse at 64% 72%,white,transparent 28%)}
+.sky:after{left:60%;transform:scaleX(-1) translateY(-18%)}
+.logo{font-size:31px;letter-spacing:-.04em;margin:0 auto 65px}
+.sky p{font-size:19px;max-width:485px}
+.float{position:absolute;left:var(--x);top:var(--y);font-size:36px;width:72px;line-height:70px;background:#fffe;border-radius:19px;box-shadow:0 12px 25px #42638726,0 3px 0 #dde6ee,inset 0 0 0 3px white;rotate:var(--r);z-index:-1;animation:drift 6s ease-in-out infinite alternate}
+@keyframes drift{to{translate:0 -12px}}
+form,article,.mail{background:white;border:1px solid #e6e9ef;border-radius:24px;padding:24px;text-align:left;box-shadow:0 16px 40px #223a5d0c,0 3px 6px #223a5d09}
+form{max-width:464px;margin:26px auto 18px;box-shadow:0 0 0 5px #ffffff65,0 18px 40px #37577819;font-size:15px}
+label{font-weight:600}
+.field{display:flex;align-items:center;gap:10px;padding:7px 7px 7px 14px;border:1px solid #d5dae2;border-radius:15px;margin-top:10px;box-shadow:inset 0 2px 4px #18254e08}
+.field:focus-within{outline:2px solid #699eef}
+input{width:100%;min-width:0;border:none;outline:none}
+.field b{background:#0878b8;color:white;border-radius:3px;padding:0 4px}
+.field button{font-size:22px;line-height:40px;padding:0;width:44px;flex-shrink:0}
+.or{display:flex;align-items:center;gap:12px;margin:14px 0;color:#77808e;font-size:13px}
+.or:before,.or:after{content:'';flex:1;border-top:1px solid #e6e9ef}
+.wide{width:100%}
+.link{border:none;background:none;box-shadow:none;text-decoration:underline;padding:4px;font-size:14px}
+section,footer{max-width:1100px;margin:auto;padding:85px 24px}
+.band{background:#f6f8fb}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:18px;margin:34px auto}
+article p{margin-bottom:0}
+article b{font-size:22px;letter-spacing:-.04em}
+.mail{max-width:590px;margin:24px auto;white-space:pre-line;overflow-wrap:anywhere;min-height:180px}
+.strip{display:flex;gap:25px;justify-content:center;flex-wrap:wrap;font-weight:600;color:#687387;margin:28px auto}
+details{border-bottom:1px solid #dfe3ec;text-align:left;max-width:740px;margin:auto;padding:18px 0}
+summary{font-weight:500;list-style:none;font-size:18px}
+summary:after{content:'+';float:right}
+details[open] summary:after{content:'−'}
+details p{margin:14px 0}
+footer{display:flex;justify-content:space-between;text-align:left;flex-wrap:wrap;gap:25px;font-size:14px}
+footer a{display:block;color:#546070;margin-top:8px}
+@media(max-width:950px){.float{display:none}.sky p{font-size:17px}.logo{margin-bottom:38px}form{padding:18px}section{padding:55px 18px}.strip{gap:14px}h1{font-size:clamp(40px,9vw,66px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<svg viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
-<defs>
-<path id="tree" d="M0 0Q-16 -23 0 -99Q17 -22 0 0" fill="#356353"/>
-<g id="house"><path fill="#fff5ce" d="M0 0v-24h42V0"/><path fill="#ce7853" d="M-5 -24l10 -12h31l11 12"/><path fill="#476353" d="M17 0v-15h8V0M5 -10v-6h5v6"/></g>
-</defs>
-<circle cx="1195" cy="170" r="95" fill="#ffdb9c"/>
-<path fill="#c6d9c4" d="M0 75Q140 100 380 265L740 328 1010 236 1145 202 1280 126 1440 100V400H0"/>
-<path fill="#9bbba4" d="M0 182Q255 145 656 375Q980 198 1440 187V400H0"/>
-<use href="#tree" x="1259" y="262"/><use href="#house" x="1273" y="254"/><use href="#house" x="1306" y="261"/>
-<path fill="#759b77" d="M1440 203Q1050 289 690 400H1440"/>
-<use href="#tree" x="96" y="252"/><use href="#tree" x="121" y="268"/>
-<path fill="#507f66" d="M0 209Q210 276 810 400H0"/>
-<path fill="#305b50" d="M0 312Q282 328 440 400H0M1440 277Q1285 293 1020 400H1440"/>
-<path fill="#f3d9a2" d="M1072 400Q1340 311 1230 296Q1150 280 1287 254Q1178 280 1251 290Q1395 315 1154 400"/>
-<path stroke="#486c5c" stroke-width="3" fill="none" d="M176 63q12 -4 19 6q6 -13 19 -13M224 36q9 -3 15 5q5 -10 15 -10M232 91q8 -3 13 4q4 -9 13 -9"/>
-</svg>
-<header><button id="home"><span>✦</span> FundMyDreams</button><button id="demo">View demo ↗</button></header>
-<main tabindex="-1"></main>
+<body><main id="root"></main>
 <script>
-const $=s=>document.querySelector(s), main=$('main')
-let dream='',bio='',kind=0
-const examples=['Study abroad','Attend a conference','Start a project']
-const prompts=['Study marine biology in Portugal for a semester','Present my research at a conference in Berlin','Start a community photography project']
-function show(html){
- main.innerHTML=html
- window.scrollTo(0,0)
+const $=s=>document.querySelector(s)
+const faq=[
+['Can I see sample roles for free?','Yes. Skip the profile and select a role.'],
+['Does this read my LinkedIn?','No. This layout study never fetches a profile.'],
+['Who is this for?','People exploring remote roles at small teams.'],
+['Are these real employers?','All teams, roles and conversations are fictional examples.'],
+['How does it differ from a job board?','Each example pairs an opening with a suggested introduction.'],
+['Will anyone contact a founder?','No messages leave this page.'],
+['Does this need inbox access?','No account connection is used.'],
+['What makes a useful introduction?','Describe a relevant result, then ask a specific question.'],
+['What happens after a reply?','Use the example switcher to see a possible follow-up.'],
+['Can I work from any country?','Check hiring locations and authorization with each employer.'],
+['What does it cost?','This prototype has no checkout.'],
+['Where does my résumé go?','The file picker only checks the filename locally. No upload occurs.'],
+['Is an interview guaranteed?','No. This is a demonstration only.']]
+const roles=['Engineering','Design','Operations']
+const teams=['Northkite','Inkbridge','Dayfield']
+const panels=[
+['First message','Founder response','To Maya · Northkite\n\nHi Maya, I saw your team is adding offline sync. I built a retry queue that halved failed uploads on slow connections. Would a short walkthrough be useful?','From Maya · Northkite\n\nYes, especially how you handled duplicate requests. Could you share a diagram before we talk?'],
+['Job board','Direct contact','Application received\n\nYour résumé is in the queue. Check back here for updates.','To Leon · Inkbridge\n\nI mapped the first five minutes of your editor and found two places where new users might get stuck. Can I send my sketches?'],
+['Generic draft','Personal draft','Dear hiring team,\n\nI am excited to submit my application and believe my background would be a great fit.','Hi Jo,\n\nI built a handoff checklist for a team across six time zones. It cut our morning backlog by a third. Is that a challenge at Dayfield too?']]
+function switcher(i){
+ return '<div id="panel'+i+'">'+[0,1].map(j=>'<button aria-pressed="'+(j===0)+'" onclick="togglePanel('+i+','+j+')">'+panels[i][j]+'</button>').join(' ')+'<div class="mail" aria-live="polite">'+panels[i][2]+'</div></div>'
 }
-function landing(){
- show(`<h1>What if someone<br>paid for <i>your dreams?</i></h1>
- <p>Discover grants, scholarships and fellowships<br>for the things you’ve always wanted to do.</p>
- <form class="card"><textarea required maxlength="500" aria-label="Describe your dream" placeholder="I want to study marine biology in Portugal…"></textarea>
- <div class="row"><small>✦ &nbsp; No signup needed</small><button class="cta">Find funding &nbsp; →</button></div></form>
- <div class="chips">${examples.map(e=>'<button>'+e+'</button>').join('')}</div>
- <small>Demo mode · Fictional awards · Everything stays in this tab</small>`)
- const field=$('textarea')
- field.value=dream
- document.querySelectorAll('.chips button').forEach((b,i)=>b.onclick=()=>{field.value=prompts[i];field.focus()})
- $('form').onsubmit=e=>{
- e.preventDefault()
- dream=field.value.trim()
- if(!dream){field.value='';field.reportValidity();return}
- kind=/conference|summit|symposium/i.test(dream)?1:/study|semester|university|abroad|school/i.test(dream)?0:2
- profile()
- }
+function togglePanel(i,j){
+ const parent=$('#panel'+i)
+ parent.querySelectorAll('button').forEach((el,k)=>el.setAttribute('aria-pressed',j===k))
+ parent.querySelector('.mail').textContent=panels[i][2+j]
 }
-function profile(){
- show(`<h2>Tell us a little <i>about you.</i></h2>
- <p id="goal"></p><form class="card">
- <label>What fits your dream best?</label><select aria-label="Dream category">${examples.map(e=>'<option>'+e+'</option>').join('')}</select>
- <label style="margin-top:22px" for="profile">Profile or résumé <small>· Optional</small></label>
- <textarea id="profile" placeholder="Paste résumé text or your LinkedIn About section…"></textarea>
- <input hidden type="file" accept=".txt"><button type="button" class="file">↑ Import .txt résumé</button>
- <p><small>Use sample text only. The demo checks for study or research keywords locally. A LinkedIn link alone won’t import a profile.</small></p>
- <div class="row"><button type="button" id="back">← Back</button><button class="cta">See matches →</button></div></form>`)
- $('#goal').textContent=dream
- $('select').selectedIndex=kind
- $('select').onchange=e=>kind=e.target.selectedIndex
- $('#profile').value=bio
- $('.file').onclick=()=>$('input').click()
- $('input').onchange=async e=>{
- const f=e.target.files[0]
- if(!f)return
- if(!/\.txt$/i.test(f.name)||f.size>500000)return alert('Choose a .txt file under 500 KB.')
- try{$('#profile').value=await f.text()}catch{alert('Paste the text instead.')}
- }
- $('#back').onclick=()=>{bio=$('#profile').value;landing()}
- $('form').onsubmit=e=>{e.preventDefault();bio=$('#profile').value;results()}
+function grid(items){
+ return '<div class="grid">'+items.map(([a,b])=>'<article><b>'+a+'</b><p>'+b+'</p></article>').join('')+'</div>'
 }
-function results(){
- const [cost,name,amount,rule]=[['Tuition','Coastal Study Scholarship',3000,'Enrollment at a host university'],['Registration','Open Forum Fellowship',850,'An accepted conference presentation'],['Materials','Neighborhood Maker Grant',1500,'A local community partner']][kind]
- const student=/\b(student|undergraduate|graduate student)\b/i.test(bio)
- const research=/\bresearch(er)?\b/i.test(bio)
- const extra=research?'Research':student?'Student':'Explorer'
- const money=n=>'$'+n.toLocaleString('en-US')
- function award(title,expense,n,date,requirement,note){
- return `<details class="card"><summary>${title}<br><small>${expense} · up to ${money(n)} · Due ${date}, 2027</small></summary>
- <p>Example requirement — ${requirement}. <b>Unverified.</b></p><p>${note}</p><small>Fictional example · No official application link</small></details>`
- }
- show(`<small>DEMO · FICTIONAL AWARDS AND DEADLINES</small><h2 style="margin-top:15px">Funding for <i>your dream</i></h2><p id="goal"></p>
- <section class="card"><div class="row"><strong>${money(amount+600)}</strong><small>$0 awarded</small></div>
- <p>Potential coverage in USD if both awards allow combining funds. Stacking rules unknown.</p>
- ${cost} · ${money(amount)}<br>${kind===2?'Local transport':'Travel'} · $600
- </section>
- <small>Based on “${examples[kind]}” · Expand each award to check requirements</small>
- ${award(name,cost,amount,'Mar 10',rule,'Matches the selected expense category. Confirm eligibility and stacking before budgeting.')}
- ${award(extra+' Mobility Stipend',kind===2?'Local transport':'Travel',600,'Apr 8',research?'Active research appointment':student?'Current student status':'Proof of planned travel',(research||student?'Profile keyword detected — '+extra.toLowerCase()+'. This needs confirmation. ':'No profile evidence confirmed. ')+'Cannot combine with another transport award.')}
- ${award('Wayfinder Travel Grant','Transport alternative',450,'May 1','A travel itinerary','Cannot combine with the mobility stipend. Excluded from the total.')}
- <button id="edit">← Edit details</button><button class="cta" id="reset">New dream</button>`)
- $('#goal').textContent=dream
- $('#edit').onclick=profile
- $('#reset').onclick=reset
+function entry(id){
+return `<form id="${id}">
+<label for="${id}Name">LinkedIn URL or full name</label>
+<div class="field"><b aria-hidden="true">in</b><input id="${id}Name" autocomplete="off" placeholder="Try a sample name" required><button class="dark" aria-label="Continue">→</button></div>
+<div class="or">or</div>
+<input hidden type="file" accept=".pdf"><button type="button" class="wide file">⇧ &nbsp; Choose a résumé PDF</button>
+</form><button class="link" onclick="choose('${id}')">Try the sample profile</button>
+<div><small>✓ Remote only &nbsp; ✓ Free demo &nbsp; ✓ No account</small></div>`
 }
-function reset(){dream=bio='';landing()}
-$('#home').onclick=reset
-$('#demo').onclick=()=>{dream=prompts[0];bio='Student';kind=0;results()}
-landing()
+function bind(id){
+ const form=$('#'+id), file=form.querySelector('[type=file]')
+ form.onsubmit=e=>{e.preventDefault();choose(id)}
+ form.querySelector('.file').onclick=()=>file.click()
+ file.onchange=()=>{if(file.files[0]?.name.toLowerCase().endsWith('.pdf'))choose(id)}
+}
+function choose(id){
+ const form=$('#'+id)
+ form.innerHTML='<b>Which kind of role?</b><p>Choose a fictional opening. Profile details are ignored.</p>'+roles.map((role,i)=>'<button type="button" class="wide" onclick="matchRole(\''+id+'\','+i+')">'+role+' →</button>').join('<br><br>')
+ form.querySelector('button').focus()
+}
+function matchRole(id,i){
+ $('#'+id).innerHTML='<small>Sample match · Remote</small><h3>'+roles[i]+' at '+teams[i]+'</h3><p>'+['Build a more reliable sync engine.','Improve the first-run editor experience.','Coordinate a distributed support team.'][i]+'</p><button type="button" onclick="choose(\''+id+'\')">← Change role</button> <button type="button" onclick="resetForm(\''+id+'\')">Restart</button>'
+}
+function resetForm(id){
+ $('#'+id).parentElement.innerHTML=entry(id)
+ bind(id)
+}
+$('#root').innerHTML=`
+<div class="sky" id="start">
+<div class="logo">◩ &nbsp;Remote</div>
+${['✦','🗂️','💬','✉️','📊','🔎','⚡','💼'].map((icon,i)=>'<span aria-hidden="true" class="float" style="--x:'+[6,16,5,20,87,76,89,75][i]+'%;--y:'+[22,45,68,79,21,48,64,80][i]+'%;--r:'+(i%2?12:-12)+'deg;animation-delay:-'+i+'s">'+icon+'</span>').join('')}
+<small>Independent design study · Fictional examples</small>
+<h1>Remote startups<br>hiring right now.</h1>
+<p>Find a remote team that needs your skills and the founder you could write to.</p>
+<div>${entry('hero')}</div></div>
+<section id="reply"><h2>Start a conversation<br>with a founder.</h2>
+<div class="strip">Northkite ✦ Inkbridge ◇ Dayfield</div>
+${switcher(0)}<small>Illustrative exchange</small>
+${grid([['3 roles','Explore different backgrounds.'],['1 introduction','See a specific reason to connect.'],['0 messages sent','Everything stays in this demo.']])}
+</section>
+<div class="band"><section id="compare"><h2>Where does your application go?</h2>${switcher(1)}
+<h3>Three ways to approach a search</h3>
+${grid([['Job boards','Browse listings and apply through a portal.'],['Chat assistants','Bring a posting and draft a message together.'],['Direct outreach','Pair a relevant opening with a personal note to the team.']])}</section></div>
+<section id="how"><h2>From profile to first reply.</h2>
+${grid([['01 · Profile','Start with a link, a name or a résumé.'],['02 · Search','Select your area of work.'],['03 · Introduction','Connect past experience to a current problem.'],['04 · Follow-up','Review the note and decide whether to reach out.']])}
+<a href="#start">Try the walkthrough ↑</a></section>
+<div class="band"><section id="writing"><h2>Write like a person.</h2>${switcher(2)}</section></div>
+<section id="wall"><h2>Inside the inbox.</h2><small>Fictional replies · No customer testimonials</small>
+${grid([['“Send the diagram.”','Maya · Engineering'],['“Can we see the sketches?”','Leon · Design'],['“How did you track it?”','Jo · Operations'],['“Which tools did you use?”','Kai · Product'],['“Let’s compare notes.”','Alex · Growth'],['“When are you free?”','Sam · Support']])}</section>
+<section id="faq"><h2>Common questions.</h2>${faq.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')}</section>
+<div class="sky"><h2>Meet your next team.</h2><small>Sample data only · No live search</small><div>${entry('bottom')}</div></div>
+<section><h2>Want a second opinion?</h2><details><summary>Show a prompt for your AI assistant</summary><p>Review my introductory email for clarity. Which sentence could I replace with a concrete example of my work?</p></details></section>
+<footer>${[['Product','start','Demo'],['Resources','writing','Email guide'],['Alternatives','compare','Compare'],['Workflow','how','Steps'],['Examples','wall','Replies'],['About','faq','FAQ']].map(([title,id,label])=>'<div><b>'+title+'</b><a href="#'+id+'">'+label+'</a></div>').join('')}</footer>
+<small>FundMyDreams · Independent UI study · No affiliation with Backdoor</small>`
+bind('hero')
+bind('bottom')
 </script></html>
