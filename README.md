@@ -14,4 +14,10 @@ Reference https://backdoorai.app/remote-jobs
 | Thirteen FAQs | Native disclosures |
 | Repeated onboarding, AI prompt and six footer groups | Second form, prompt and local links |
 
-The public text and section order were readable. Browser policy prevented rendered inspection. Dimensions, motion, responsive states and post-submit screens are inferred. No third-party branding, real testimonials, tracking, live lookup, résumé processing, email or backend integration. The forms simply select one of three fixture records. Node checks exercised handlers with a mock DOM. Browser rendering and visual parity remain unverified.
+## Onboarding study
+
+The earlier desktop inspection supplied the hero typography, color and geometry. Browser permissions prevented inspection of the live onboarding. Subsequent screens are proposed examples. Choose a sample profile, enter placeholder text or select a PDF locally. The form never reads the PDF contents or retrieves a LinkedIn profile.
+
+Role → experience → hours → contract type → review and edit → two fictional matches → role details → introduction preview. No account, external submission, email, billing or live job search. Both entry forms use the same flow.
+
+Node checks with a simulated DOM covered 108 combinations per form, editing, returning from role details and restarting. Browser appearance and parity remain unverified.
