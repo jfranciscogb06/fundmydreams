@@ -416,7 +416,7 @@ function dreamScreen(){
  show(`<div class=step>${ring(15)}<div class=left><h2 class=wrap>What would you love to do${nameText?', '+esc(nameText.split(' ')[0]):''}?</h2>
  <p>${url?'Name estimated from your link. Add your About or Experience below for personalized ideas.':bio?esc(kind||'Profile')+' · Suggestions use your background.':'Start with a dream or try one of these ideas.'}</p>
  <form><label for=goal class=idea-label>I want to…</label><textarea id=goal maxlength=500 required placeholder="Spend a semester studying marine life in Portugal">${esc(goal)}</textarea>
- <button class=action>Find my funding ›</button></form>
+ <button class=action>Find my funding</button></form>
  <details ${url?'open':''}><summary>${bio?'Review profile':'Personalize with your experience'}</summary><input id=displayName aria-label="Name" placeholder="Your name" value="${esc(nameText)}" maxlength=100><button class=under onclick="$('#file').click()">Import LinkedIn PDF or résumé</button><textarea id=experience aria-label="Experience" maxlength=25000 placeholder="I produce music and organize community events…">${esc(bio)}</textarea></details>
  <div id=recs class=idea-list></div><button class="back discover" onclick="explore()">✦ Find what fits me</button></div><button class=back onclick="reset()">← Start over</button></div>`)
  function suggest(){
