@@ -2,7 +2,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Libertinus+Serif&display=swap');
 *{box-sizing:border-box}body{margin:0;font:14px/1.5 Geist,Arial,sans-serif;color:#131315;letter-spacing:-.02em}button,input,textarea{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none;padding:0;min-width:0}button,summary{cursor:pointer}button{transition:.18s}button:hover{filter:brightness(.93)}button:active{scale:.97}button:disabled{opacity:.55;cursor:default}input{flex:1;font-size:16px;outline:none}input::placeholder{color:#999}small,p,.muted{color:#737375}small{font-size:12px}p{margin:7px 0 22px}h1,h2,.brand,.serif{font:400 60px/1.04 'Libertinus Serif',Georgia,serif;letter-spacing:-.045em;margin:0}h2{font-size:44px}h3{margin:6px 0;font-size:18px}
-.sky{position:absolute;inset:0 0 auto;height:max(760px,100vh);z-index:-1;overflow:hidden;background:linear-gradient(transparent 27%,#ffffff66 54%,white 98%),radial-gradient(ellipse at 0% 40%,#fffffcee,transparent 58%),linear-gradient(155deg,#e1ecef,#c5d5df 44%,#c9e2e8 70%)}
+.sky{position:absolute;inset:0 0 auto;height:max(760px,100vh);z-index:-1;overflow:hidden;background:linear-gradient(transparent 46%,#fff 99%),radial-gradient(ellipse at 50% 45%,#fffcf2 4%,transparent 58%),radial-gradient(ellipse at 14% 55%,#ffd6a8,transparent 46%),linear-gradient(155deg,#d9eae2,#c5e1e6 34%,#ffefd1 77%)}
 .sky svg{width:100%;height:100%;animation:drift 20s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translateX(-1%) scale(1.05)}}header{height:64px;display:flex;align-items:center;padding:0 26px}.brand{font-size:21px}.brand b{color:#9e2224;filter:drop-shadow(0 2px 3px #83251f33)}
 .hero,.step,.center{text-align:center}.hero{max-width:540px;margin:auto;padding:43px 0 90px}.arc{height:89px;display:flex;justify-content:center;align-items:flex-start;gap:4px}.tile{display:inline-grid;place-items:center;background:var(--bg);color:white;width:var(--w,40px);height:var(--w,40px);border-radius:24%;font:600 calc(var(--w,40px)*.59)/1 Georgia;box-shadow:inset 0 2px 5px #fff4,0 6px 12px #24253a21;flex:none}
@@ -14,11 +14,33 @@
 section{padding:80px 20px;text-align:center;max-width:980px}.band{overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 15%,black 85%,transparent);margin:38px auto}.ticker{display:flex;width:max-content;animation:scroll 32s linear infinite}.ticker div{display:flex;gap:44px;padding-right:44px;align-items:center;font:23px Georgia;color:#555}@keyframes scroll{to{transform:translateX(-50%)}}.band:hover *{animation-play-state:paused}.two,.three{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:32px auto;text-align:left}.three{grid-template-columns:repeat(3,1fr)}.two .box,.three .box,section>.box{box-shadow:0 12px 45px #24252a0c}.two .pad,.three .pad{padding:24px}.bubble{margin:14px 0;width:fit-content;max-width:88%;padding:10px 16px;background:#eee;border-radius:20px 20px 20px 4px}.bubble.me{background:#1784fa;color:white;margin-left:auto;border-radius:20px 20px 4px}.faq{max-width:710px}.faq details{text-align:left}.faq summary{list-style:none;padding:18px 0;font-size:16px;font-weight:500}.faq summary:after{content:'+';float:right}.faq details[open] summary:after{content:'−'}.faq p{animation:enter .25s}.fade{opacity:0;transform:translateY(25px);transition:.65s}.fade.visible{opacity:1;transform:none}.end{background:linear-gradient(white,#deecf1)}footer{padding-bottom:54px}.examples{transition:.25s}.examples:hover{transform:translateY(-5px)}[hidden]{display:none!important}
 @media(max-width:740px){header{height:56px;padding:0 16px}.brand{font-size:19px}.hero,.step{width:calc(100% - 32px)}.hero{padding-top:35px}.arc{transform:scale(.88);height:76px}.seal{margin:12px 0}h1{font-size:clamp(34px,10.4vw,51px)}.lead{font-size:16px;margin:14px auto 25px}.pill{height:56px;padding-left:14px;font-size:14px;gap:7px}.pill .black,.soft{padding:0 13px;height:43px;font-size:13px}.pill .tag{display:none}.checks{font-size:12px;gap:4px}.checks span{padding-right:7px}.checks span:before{width:15px;height:15px;margin-right:3px}.grid,.two,.three{grid-template-columns:1fr}.results{padding:20px 12px}.results h1,h2{font-size:34px}.results>.row,.results>.bar{display:block}.results>.bar>button{display:block;margin-top:10px}.results>.bar>.muted{display:block}.stack{justify-content:start;margin-bottom:12px}.option{padding:14px 10px;gap:9px}.option .tile{--w:31px!important}.option b{font-size:15px}.claim{padding:7px 10px;font-size:12px}.chip{padding:9px 12px;font-size:13px}section{padding:50px 16px}.mobile{display:block!important;position:sticky;bottom:10px;z-index:3}.grid aside{position:static}.step h2{font-size:27px}.hero .pill input{font-size:16px}.hero .pill input::placeholder{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}}
+.discover{display:inline-flex;align-items:center;gap:6px;color:#235a48;font-weight:600}
+.alt{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px}
+.discover:hover{text-decoration:underline}
+.idea-list{margin-top:20px}
+.idea-list button{display:flex;gap:13px;align-items:center}
+.idea-list button>span:nth-child(2){flex:1}
+.idea-list small{display:block;margin-top:3px}
+.idea-list button:hover{background:#f5faf6}
+.idea-list b{font-size:15px}
+.idea-label{color:#346351;font-weight:600}
+@media(max-width:740px){.journey{opacity:.42}.alt{gap:8px 12px}}
 </style>
 <div class=sky aria-hidden=true><svg viewBox="0 0 1100 760" preserveAspectRatio="none"><defs>
 <filter id="cloud"><feTurbulence baseFrequency=".014" numOctaves="5" seed="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="42"/><feGaussianBlur stdDeviation="3"/></filter>
 <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient></defs>
-<g filter="url(#cloud)" fill="url(#mist)"><path d="M-60 360Q30 325 80 436Q144 391 213 480Q300 453 340 541Q486 528 560 670Q640 521 761 570Q850 463 950 519Q944 428 1031 418Q1037 314 1160 336V770H-60Z"/><path opacity=".6" d="M-60 190Q34 203 71 339Q153 341 202 424Q287 404 348 507L-40 646Z"/><ellipse cx="22" cy="3" rx="150" ry="76" fill="#fff9d9" opacity=".65"/></g><path fill="#fff" opacity=".65" d="M869 409q18 5 21 12q5-6 18-11q-15 12-18 20Z"/></svg></div>
+<g filter="url(#cloud)" fill="url(#mist)"><path d="M-60 360Q30 325 80 436Q144 391 213 480Q300 453 340 541Q486 528 560 670Q640 521 761 570Q850 463 950 519Q944 428 1031 418Q1037 314 1160 336V770H-60Z"/><path opacity=".6" d="M-60 190Q34 203 71 339Q153 341 202 424Q287 404 348 507L-40 646Z"/><ellipse cx="22" cy="3" rx="150" ry="76" fill="#fff9d9" opacity=".65"/></g><path fill="#fff" opacity=".65" d="M869 409q18 5 21 12q5-6 18-11q-15 12-18 20Z"/><defs>
+<linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#8bb6a6" stop-opacity=".55"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#fffcef"/><stop offset="1" stop-color="#ffd999" stop-opacity="0"/></radialGradient>
+</defs>
+<g class="journey">
+<circle cx="123" cy="447" r="152" fill="url(#glow)"/>
+<circle cx="123" cy="447" r="46" fill="#fffbed" opacity=".92"/>
+<path fill="url(#ridge)" d="M-50 463 Q55 411 190 513 T510 605 Q760 612 907 501 T1160 431 V725 H-50Z"/>
+<path fill="url(#ridge)" d="M-50 481 Q106 507 236 574 T555 650 Q759 642 952 562 T1160 510 V731H-50Z"/>
+<path fill="none" stroke="#477f76" stroke-opacity=".52" stroke-width="1.5" stroke-dasharray="4 7" d="M1130 339 C954 377 865 269 932 262 C994 257 950 355 866 228"/>
+<g transform="translate(866 228) rotate(-23)"><path fill="#fffdf3" d="M-36 -45 L30 -3 L1 0 L-8 22Z"/><path fill="#81a6a4" d="M-36 -45 L1 0 L-8 22 L-6 2Z"/><path fill="#d0dfd9" d="M-36 -45 L-6 2 L-31 6Z"/></g>
+</g></svg></div>
 <header><button class=brand onclick="reset()"><b>✺</b> FundMyDreams</button></header><main></main><dialog></dialog><input type=file hidden id=file accept=".pdf,.txt">
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],main=$('main'),modal=$('dialog'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),money=n=>'$'+n.toLocaleString('en-US')
@@ -35,13 +57,14 @@ const wreath=`<svg width=18 height=40 viewBox="0 0 18 40"><path fill=none stroke
 const cta='<button class=black onclick="topForm()">Find my funding &nbsp; ›</button>'
 function topForm(){scrollTo({top:0,behavior:'smooth'});$('#search').focus({preventScroll:true})}
 function home(){
+ fromIdeas=false
 show(`<div class=hero><div class=arc>${[36,42,51,61,51,42,36].map((w,i)=>tile(i,w,`--r:${(i-3)*6}deg;--y:${[37,19,6,0,2,12,32][i]}px;--delay:-${i*.43}s`)).join('')}</div>
 <div class=seal>${wreath}<div><span>★★★★★</span><br>Free funding search</div>${wreath}</div>
 <h1>See who could fund<br>your dream right now.</h1><p class=lead>Grants, scholarships and fellowships that fit your plans, plus a draft for each one.</p>
 <form class=pill><span class=in>in</span><input id=search placeholder="LinkedIn link or your name" aria-label="LinkedIn link, name or dream" maxlength=500 value="${esc(input)}" required><button type=button class=soft id=clear aria-label=Clear hidden>×</button><button class=black id=go>Search <span class=chev>›</span></button></form>
 <div id=suggest aria-live=polite></div><div class="row or">or</div>
 <button class=pill id=upload onclick="$('#file').click()"><svg width=23 height=25 viewBox="0 0 24 24" fill=none stroke="#a43a20" stroke-width=1.5><path d="M5 13V4q0-2 2-2h6l6 6v5M13 2v6h6"/><text x=3 y=21 font-size=9 stroke-width=".5" fill="#a43a20">PDF</text></svg><strong>Upload your resume</strong><span class=tag>PDF</span><span class=soft style="margin-left:auto">Choose PDF <span class=chev>›</span></span></button>
-<div class=alt>Prefer to type? &nbsp; <button class=under onclick="manual()">Describe your dream</button></div><div class=checks><span>100% free</span><span>No signup</span><span>Takes 2 min</span></div>
+<div class=alt><button class=under onclick="manual()">Describe your dream</button><button class=discover onclick="explore()"><span aria-hidden=true>✦</span> Find what fits me</button></div><div class=checks><span>100% free</span><span>No signup</span><span>Takes 2 min</span></div>
 <p><small>Interactive demo · Sample profiles and awards · <button class=under onclick="example(0)">View demo</button></small></p></div>${lower()}`)
 let f=$('#search'),s=$('#suggest'),clear=$('#clear')
 f.oninput=()=>{input=f.value;s.innerHTML='';clear.hidden=!input;$('#go').disabled=false;$('#go').innerHTML='Search ›';timers.forEach(clearTimeout);$('#upload').disabled=false}
@@ -58,6 +81,46 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targe
 }
 function hint(){$('#suggest').innerHTML='<p>Paste a LinkedIn link, upload a resume, or describe your dream below.</p>';$('#search').focus()}
 function pick(d){if(d){goal=input.trim();cat=categories[detect(goal)]||''}else nameText=input.trim();questions()}
+// Guided discovery ranks example ideas only. It never infers eligibility.
+const interests=['Travel','Learn','Make something','Meet people','Help others']
+const ideas=[
+ [0,[0,1],'Take a semester abroad','Tuition and housing'],
+ [1,[0,3],'Attend a conference in your field','Travel and registration'],
+ [2,[2,3],'Record an EP with local musicians','Studio time and equipment'],
+ [3,[2,4],'Build a solar-powered prototype','Parts and tools'],
+ [4,[1,0],'Join a coral reef field study','Fieldwork and travel'],
+ [5,[2,1],'Make a short documentary','Camera rental and editing'],
+ [6,[4,3],'Start a neighborhood garden','Seeds and supplies'],
+ [4,[1,4],'Map air quality near local schools','Sensors and fieldwork'],
+ [5,[0,2],'Photograph a city on an artist residency','Travel and lodging']
+]
+let interestsPicked=[],fromIdeas=false
+function explore(keep=false){
+ if(!keep)interestsPicked=[]
+ show(`<div class=step><div class=left><h2 tabindex="-1" id=exploreTitle>What sounds fun to you?</h2>
+ <p>Pick a few interests or browse all the ideas.</p>
+ <div class=chips>${interests.map((x,i)=>`<button class=chip aria-pressed="${interestsPicked.includes(i)}" onclick="toggleInterest(${i},this)">${x}</button>`).join('')}</div>
+ <div id=ideas class=idea-list></div></div><button class=back onclick="home()">← Back</button></div>`)
+ drawIdeas()
+ $('#exploreTitle').focus({preventScroll:true})
+}
+function toggleInterest(i,b){
+ interestsPicked=interestsPicked.includes(i)?interestsPicked.filter(v=>v!==i):[...interestsPicked,i]
+ b.setAttribute('aria-pressed',interestsPicked.includes(i))
+ drawIdeas()
+}
+function drawIdeas(){
+ const ranked=ideas.map(([,tags],i)=>({i,score:tags.filter(x=>interestsPicked.includes(x)).length})).filter(x=>!interestsPicked.length||x.score).sort((a,b)=>b.score-a.score)
+ $('#ideas').innerHTML=`<p class=idea-label aria-live=polite>${ranked.length} ${interestsPicked.length?'ideas for your interests':'ideas to explore'}</p><div class=box>${ranked.map(({i})=>{
+ const [area,,title,expense]=ideas[i]
+ return `<button class=line onclick="useIdea(${i})">${tile(area,36)}<span><b>${title}</b><small>${expense}</small></span><span aria-hidden=true>›</span></button>`
+ }).join('')}</div><p>Example ideas only. Choose one to explore sample funding.</p>`
+}
+function useIdea(i){
+ const [area,,title]=ideas[i]
+ cat=categories[area];goal=title;cost=who=nameText=url=bio=kind='';fromIdeas=true
+ questions()
+}
 function manual(){show(`<div class=step><div class=left><h2>What would you love to do?</h2><p>Tell us what you want to fund.</p><form><textarea id=goal required maxlength=500 placeholder="I want to study marine biology in Portugal…">${esc(goal)}</textarea><div class=chips>${[0,1,2,3].map(i=>`<button type=button class=chip onclick="$('#goal').value=dreams[${i}]">${categories[i]}</button>`).join('')}</div><button class=action>Next</button></form></div><button class=back onclick="home()">← Back</button></div>`);$('#goal').focus();$('form').onsubmit=e=>{e.preventDefault();goal=$('#goal').value.trim();if(goal){cat=categories[detect(goal)]||'';questions()}}}
 
 
@@ -94,7 +157,7 @@ const costs=['Tuition','Travel','Equipment','Living costs','Any'],roles=['Studen
 function questions(){
 let lists=[categories,costs,roles],values=[cat,cost,who]
 show(`<div class=step>${ring(20)}<b class=wrap>${esc(nameText||kind||goal||'Your dream')}</b><div class=muted style="margin-top:5px"><i class=pulse></i>${url?'Name from link · Add background below':kind?'Resume text loaded':'Preparing your funding search'}</div><div class=left><h2>First, three quick questions</h2><p>They shape your search. Skip any you like.</p><div class=box>${lists.map((a,i)=>`<div class=part><b>${['What do you want to fund?','Which cost matters most?','Which describes you best?'][i]}</b><div class=chips>${a.map(x=>`<button class=chip aria-pressed="${values[i]===x}">${x}</button>`).join('')}</div></div>`).join('')}</div>
-<button class=action id=next>Next</button><details style="margin-top:20px" ${url?'open':''}><summary>${url?'LinkedIn import unavailable · Add your details':'Edit dream, name or background'}</summary><input id=plan maxlength=500 placeholder="What are you planning?" value="${esc(goal)}"><input id=nm maxlength=100 placeholder="Name" value="${esc(nameText)}"><textarea id=about placeholder="Paste your resume or LinkedIn About section">${esc(bio)}</textarea></details></div><button class=back onclick="home()">← Back</button></div>`)
+<button class=action id=next>Next</button><details style="margin-top:20px" ${url?'open':''}><summary>${url?'LinkedIn import unavailable · Add your details':'Edit dream, name or background'}</summary><input id=plan maxlength=500 placeholder="What are you planning?" value="${esc(goal)}"><input id=nm maxlength=100 placeholder="Name" value="${esc(nameText)}"><textarea id=about placeholder="Paste your resume or LinkedIn About section">${esc(bio)}</textarea></details></div><button class=back onclick="fromIdeas?explore(true):home()">← Back</button></div>`)
 all('.chips').forEach((group,i)=>group.onclick=e=>{let b=e.target;if(b.tagName!=='BUTTON')return;values[i]=values[i]===b.textContent?'':b.textContent;[...group.children].forEach(x=>x.setAttribute('aria-pressed',x.textContent===values[i]));$('.ring circle+circle').style.strokeDashoffset=80-values.filter(Boolean).length*12})
 $('#next').onclick=()=>{[cat,cost,who]=values;goal=$('#plan').value.trim();nameText=$('#nm').value.trim();bio=$('#about').value.trim();if(!cat)cat=categories[detect(goal+' '+bio)]||({Founder:'Startups',Researcher:'Research',Creator:'Art & film',Student:'Study abroad'}[who]||'Community');progress()}}
 function progress(){
