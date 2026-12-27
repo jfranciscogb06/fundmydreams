@@ -51,6 +51,23 @@ footer{display:flex;justify-content:space-between;text-align:left;flex-wrap:wrap
 footer a{display:block;color:#546070;margin-top:8px}
 @media(max-width:950px){.float{display:none}.sky p{font-size:17px}.logo{margin-bottom:38px}form{padding:18px}section{padding:55px 18px}.strip{gap:14px}h1{font-size:clamp(40px,9vw,66px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Desktop reference 1501 × 822 */
+#start{min-height:max(822px,100svh);padding:30px 16px 80px;background:linear-gradient(transparent 56%,white 99%),radial-gradient(ellipse at 8% 52%,#fff7e5,transparent 54%),linear-gradient(125deg,#e6f1ff,#b8dcff 78%)}
+#start .logo{text-align:left;max-width:1100px;margin:0 auto 72px;font-size:28px}
+#start h1{font-size:62px;line-height:1;letter-spacing:-.048em;color:#111;margin:15px auto 14px}
+#start>p{font-size:16px;line-height:24px;max-width:420px;margin:0 auto 44px}
+#start form{background:linear-gradient(#d8e6ff,#c4dafe);border:1px solid #c1d6f8;box-shadow:inset 0 1px 1px white,0 9px 22px #3779ce22,0 2px 3px #3779ce22;max-width:440px;padding:22px 20px 24px;text-align:center;margin:0 auto 18px}
+#start .field{background:white}
+#start .question{font:400 25px/30px 'Libertinus Serif',Georgia,serif;letter-spacing:-.025em;margin-bottom:21px}
+.actions,.benefits{display:flex;justify-content:center;gap:10px}
+.actions button{flex:1;height:52px;font:600 16px Geist,Arial,sans-serif;padding:0 5px;background:linear-gradient(white,#f6f9ff);box-shadow:0 0 0 1px #abcafb,0 3px 4px #5176a52e}
+.actions button:active{transform:scale(.97)}
+.benefits span{font-size:12px;padding:4px 9px;background:#fffc;border-radius:30px;color:#435066}
+.benefits span:before{content:'✓ ';color:#138959}
+.float{font-family:Georgia,serif;font-weight:bold;color:#415fda}
+.float:nth-of-type(3n){scale:.72;filter:blur(2px);color:#159074}
+.float:nth-of-type(3n+1){scale:.87;color:#d66c36}
+@media(max-width:650px){#start{min-height:100svh}#start h1{font-size:clamp(37px,10vw,56px)}#start .logo{margin-bottom:56px}#start form{padding:20px 12px}.actions button{font-size:14px}.benefits{gap:4px}.benefits span{font-size:11px;padding:4px 6px}}
 </style>
 <body><main id="root"></main>
 <script>
@@ -86,6 +103,18 @@ function togglePanel(i,j){
 function grid(items){
  return '<div class="grid">'+items.map(([a,b])=>'<article><b>'+a+'</b><p>'+b+'</p></article>').join('')+'</div>'
 }
+function hero(){
+ return `<form id="hero"><div class="question">How would you like to start?</div>
+ <div class="actions"><button type="button" onclick="openProfile()">LinkedIn profile</button><button type="button" onclick="this.form.querySelector('input').click()">Résumé PDF</button></div>
+ <input hidden type="file" accept=".pdf" onchange="if(this.files[0]?.name.toLowerCase().endsWith('.pdf'))choose('hero')"></form>
+ <div class="benefits"><span>Remote only</span><span>Free demo</span><span>No signup</span></div>
+ <button class="link" style="margin-top:14px" onclick="choose('hero')">Try a sample profile</button>`
+}
+function openProfile(){
+ $('#hero').parentElement.innerHTML=entry('hero')
+ bind('hero')
+ $('#heroName').focus()
+}
 function entry(id){
 return `<form id="${id}">
 <label for="${id}Name">LinkedIn URL or full name</label>
@@ -110,17 +139,18 @@ function matchRole(id,i){
  $('#'+id).innerHTML='<small>Sample match · Remote</small><h3>'+roles[i]+' at '+teams[i]+'</h3><p>'+['Build a more reliable sync engine.','Improve the first-run editor experience.','Coordinate a distributed support team.'][i]+'</p><button type="button" onclick="choose(\''+id+'\')">← Change role</button> <button type="button" onclick="resetForm(\''+id+'\')">Restart</button>'
 }
 function resetForm(id){
+ if(id==='hero'){$('#hero').parentElement.innerHTML=hero();return}
  $('#'+id).parentElement.innerHTML=entry(id)
  bind(id)
 }
 $('#root').innerHTML=`
 <div class="sky" id="start">
 <div class="logo">◩ &nbsp;Remote</div>
-${['✦','🗂️','💬','✉️','📊','🔎','⚡','💼'].map((icon,i)=>'<span aria-hidden="true" class="float" style="--x:'+[6,16,5,20,87,76,89,75][i]+'%;--y:'+[22,45,68,79,21,48,64,80][i]+'%;--r:'+(i%2?12:-12)+'deg;animation-delay:-'+i+'s">'+icon+'</span>').join('')}
-<small>Independent design study · Fictional examples</small>
+${['✦','◈','✳','◒','✤','◩','ϟ','◎'].map((icon,i)=>'<span aria-hidden="true" class="float" style="--x:'+[6,16,5,20,87,76,89,75][i]+'%;--y:'+[22,45,68,79,21,48,64,80][i]+'%;--r:'+(i%2?12:-12)+'deg;animation-delay:-'+i+'s">'+icon+'</span>').join('')}
+<small><span aria-hidden="true" style="color:#966412">★★★★★</span> &nbsp; Design study · Sample rating</small>
 <h1>Remote startups<br>hiring right now.</h1>
 <p>Find a remote team that needs your skills and the founder you could write to.</p>
-<div>${entry('hero')}</div></div>
+<div>${hero()}</div></div>
 <section id="reply"><h2>Start a conversation<br>with a founder.</h2>
 <div class="strip">Northkite ✦ Inkbridge ◇ Dayfield</div>
 ${switcher(0)}<small>Illustrative exchange</small>
@@ -140,6 +170,5 @@ ${grid([['“Send the diagram.”','Maya · Engineering'],['“Can we see the sk
 <section><h2>Want a second opinion?</h2><details><summary>Show a prompt for your AI assistant</summary><p>Review my introductory email for clarity. Which sentence could I replace with a concrete example of my work?</p></details></section>
 <footer>${[['Product','start','Demo'],['Resources','writing','Email guide'],['Alternatives','compare','Compare'],['Workflow','how','Steps'],['Examples','wall','Replies'],['About','faq','FAQ']].map(([title,id,label])=>'<div><b>'+title+'</b><a href="#'+id+'">'+label+'</a></div>').join('')}</footer>
 <small>FundMyDreams · Independent UI study · No affiliation with Backdoor</small>`
-bind('hero')
 bind('bottom')
 </script></html>
