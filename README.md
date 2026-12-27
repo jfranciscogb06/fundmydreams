@@ -1,7 +1,11 @@
 # FundMyDreams
-Run `python3 -m http.server 8000` from the repository root and open http://localhost:8000. No build is required. Serve over HTTP so the bundled PDF.js modules can load. Google Fonts supplies the typefaces.
+Run `python3 -m http.server 8000` from the repository root and open http://localhost:8000. No build is required. Alternatively, extract the full archive and open index.html in current Chrome. Keep both .local.js files beside it. Google Fonts supplies the typefaces.
 
-Start with a name, a LinkedIn URL, a PDF or TXT résumé, or skip the profile. A URL only supplies a name. Background text and interests rank example ideas locally using keyword rules. No LinkedIn API, generative model or remote profile processing is involved.
+Start with a name, a LinkedIn URL, a PDF or TXT résumé, or skip the profile. A URL suggests an editable name based on its slug. It does not retrieve career history. Use Paste LinkedIn text for the About and Experience sections or choose a LinkedIn profile PDF. Review profile lets you correct text and the suggested name before continuing.
+
+PDF and TXT files up to 8 MB are read in this tab, up to 20 PDF pages and 25,000 retained characters. Locked documents require an unlocked copy. Image-only scans need OCR before import. Column order and name detection can be imperfect. The file URL fallback uses PDF.js on the main thread. The two local scripts are classic-script adaptations of the bundled 5.6.205 modules with the final ESM exports removed, import.meta.url replaced by document.baseURI, and each wrapped in a strict function. The standard HTTP path still uses the original modules and worker.
+
+ Background text and interests rank example ideas locally using keyword rules. No LinkedIn API, generative model or remote profile processing is involved.
 
 Results show one category-filtered list from 52 unverified program leads. Sponsor links sometimes point to a general homepage. Check terms and current availability directly. No award amounts or dates are assumed. The budget is optional. Select a program to edit its full email or application inline. Save draft stores the dream and edits locally. Old simulated award selections are ignored when reopening earlier plans.
 
